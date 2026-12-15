@@ -1,0 +1,1963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Law on Contracts Examination Reviewer</title>
+<style>
+:root {
+  --navy-900: #0f1e3d;
+  --navy-800: #16294d;
+  --navy-700: #1f3a6b;
+  --navy-600: #2c4d87;
+  --blue-focus: #3b6fd8;
+  --ink: #1b2437;
+  --muted: #5d6b82;
+  --line: #e1e6ef;
+  --bg: #f2f4f8;
+  --card: #ffffff;
+  --soft: #eef2f8;
+  --ok: #1f7a4d;
+  --ok-bg: #e6f4ec;
+  --bad: #b3372f;
+  --bad-bg: #fbeceb;
+  --warn: #9a6a0a;
+  --warn-bg: #fdf3dc;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(15, 30, 61, .06), 0 6px 18px rgba(15, 30, 61, .07);
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.5;
+  font-size: 16px;
+}
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+h1, h2, h3, h4 { margin: 0; line-height: 1.25; color: var(--navy-900); }
+p { margin: 0 0 .6em; }
+:focus-visible { outline: 3px solid var(--blue-focus); outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
+  padding: .65rem 1.15rem; border-radius: 10px; border: 1px solid var(--line);
+  background: #fff; color: var(--navy-800); font-weight: 600; font-size: .95rem;
+  box-shadow: 0 1px 2px rgba(15, 30, 61, .05);
+  transition: background .15s, border-color .15s, transform .05s, box-shadow .15s;
+}
+.btn:hover:not(:disabled) { background: var(--soft); border-color: #cfd7e6; }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn.primary { background: var(--navy-800); border-color: var(--navy-800); color: #fff; }
+.btn.primary:hover:not(:disabled) { background: var(--navy-700); border-color: var(--navy-700); }
+.btn.danger { background: var(--bad); border-color: var(--bad); color: #fff; }
+.btn.danger:hover:not(:disabled) { background: #9a2d26; border-color: #9a2d26; }
+.btn.ghost { background: transparent; box-shadow: none; }
+.btn.small { padding: .4rem .8rem; font-size: .85rem; border-radius: 8px; }
+.btn.large { padding: .85rem 1.6rem; font-size: 1.02rem; }
+.link-btn { background: none; border: 0; padding: 0; color: var(--navy-600); text-decoration: underline; font-size: .88rem; }
+
+/* ---------- Layout shells ---------- */
+.container { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; }
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.chip {
+  display: inline-flex; align-items: center; gap: .35rem; padding: .2rem .65rem;
+  border-radius: 999px; background: var(--soft); color: var(--navy-700);
+  font-size: .78rem; font-weight: 700; letter-spacing: .02em;
+}
+
+/* ---------- Home ---------- */
+.hero {
+  background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
+  color: #fff; padding: 3rem 0 4.5rem;
+}
+.hero h1 { color: #fff; font-size: clamp(1.7rem, 4vw, 2.5rem); letter-spacing: -.01em; }
+.hero p { color: #c9d5ee; max-width: 60ch; margin-top: .75rem; font-size: 1.05rem; }
+.hero .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
+.hero .chip { background: rgba(255, 255, 255, .13); color: #fff; }
+.home-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.25rem; margin-top: -2.8rem; padding-bottom: 2rem;
+}
+.mode-card { padding: 1.5rem; display: flex; flex-direction: column; gap: .75rem; }
+.mode-card h2 { font-size: 1.25rem; }
+.mode-card p { color: var(--muted); }
+.mode-card .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: auto; padding-top: .5rem; }
+.notice {
+  border-radius: 10px; padding: .75rem 1rem; font-size: .92rem;
+  background: var(--warn-bg); color: var(--warn); border: 1px solid #f1deaa;
+}
+.notice.info { background: var(--soft); color: var(--navy-700); border-color: var(--line); }
+.notice.danger { background: var(--bad-bg); color: var(--bad); border-color: #f0c9c6; }
+table.structure { width: 100%; border-collapse: collapse; font-size: .93rem; }
+table.structure th, table.structure td { padding: .55rem .75rem; text-align: left; border-bottom: 1px solid var(--line); }
+table.structure th { color: var(--muted); font-size: .76rem; text-transform: uppercase; letter-spacing: .06em; }
+table.structure td.num, table.structure th.num { text-align: right; }
+table.structure tr.total td { font-weight: 700; border-bottom: 0; background: var(--soft); }
+
+.page-section { padding: 1.75rem 0; }
+.page-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+.instructions-card { padding: 1.75rem; }
+.instructions-card h2 { margin-bottom: .75rem; }
+.instructions-card ul { padding-left: 1.2rem; margin: 0 0 1.25rem; }
+.instructions-card li { margin-bottom: .4rem; }
+.settings { display: grid; gap: .9rem; background: var(--soft); border-radius: 12px; padding: 1.1rem; margin: 1.25rem 0; }
+.settings label.row { display: flex; align-items: center; gap: .6rem; font-weight: 600; cursor: pointer; }
+.settings input[type=checkbox] { width: 1.15rem; height: 1.15rem; accent-color: var(--navy-700); }
+.settings .minutes { display: flex; align-items: center; gap: .6rem; margin-left: 1.75rem; color: var(--muted); font-size: .92rem; }
+.settings input[type=number] {
+  width: 5.5rem; padding: .45rem .6rem; border: 1px solid #cfd7e6; border-radius: 8px; background: #fff;
+}
+.settings input[type=number]:disabled { opacity: .5; }
+
+/* ---------- Exam header ---------- */
+.exam-header { background: var(--navy-900); color: #fff; position: sticky; top: 0; z-index: 20; box-shadow: 0 2px 10px rgba(15, 30, 61, .25); }
+.exam-header .container { display: flex; align-items: center; gap: 1rem; padding-top: .75rem; padding-bottom: .75rem; flex-wrap: wrap; }
+.exam-header .titles { flex: 1 1 260px; min-width: 0; }
+.exam-header h1 { color: #fff; font-size: 1.05rem; }
+.exam-header .subject { color: #b8c6e4; font-size: .82rem; }
+.exam-header .meta { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.exam-header .pill {
+  background: rgba(255, 255, 255, .12); border-radius: 999px; padding: .25rem .75rem;
+  font-size: .82rem; font-weight: 600; white-space: nowrap;
+}
+.exam-header .pill.timer { font-variant-numeric: tabular-nums; }
+.exam-header .pill.timer.low { background: #b3372f; }
+.exam-header .btn { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .2); color: #fff; }
+.exam-header .btn:hover:not(:disabled) { background: rgba(255, 255, 255, .2); }
+.exam-header .btn.primary { background: #fff; color: var(--navy-900); border-color: #fff; }
+.exam-header .btn.primary:hover:not(:disabled) { background: #e8eefb; }
+
+.progress-wrap { background: #fff; border-bottom: 1px solid var(--line); }
+.progress-wrap .container { padding-top: .7rem; padding-bottom: .7rem; }
+.progress-label { display: flex; justify-content: space-between; gap: 1rem; font-size: .85rem; color: var(--muted); margin-bottom: .4rem; flex-wrap: wrap; }
+.progress-label strong { color: var(--navy-800); }
+.progress { height: 10px; background: var(--soft); border-radius: 999px; overflow: hidden; }
+.progress > span { display: block; height: 100%; background: linear-gradient(90deg, var(--navy-700), var(--navy-600)); border-radius: 999px; transition: width .25s ease; }
+
+/* ---------- Exam body ---------- */
+.exam-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 1.25rem; padding: 1.25rem 0 2.5rem; align-items: start; }
+.q-card { padding: 1.6rem 1.75rem; }
+.q-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin-bottom: 1rem; }
+.q-meta .part { background: var(--navy-800); color: #fff; }
+.q-meta .num { color: var(--muted); font-size: .88rem; }
+.q-directions { color: var(--muted); font-size: .88rem; margin-bottom: .6rem; font-style: italic; }
+.q-text { font-size: 1.18rem; line-height: 1.55; color: var(--navy-900); margin-bottom: 1.25rem; font-weight: 500; }
+.options { display: grid; gap: .65rem; }
+.option {
+  display: flex; align-items: flex-start; gap: .85rem; text-align: left; width: 100%;
+  padding: .85rem 1rem; border-radius: 12px; border: 1.5px solid var(--line); background: #fff;
+  transition: border-color .15s, background .15s, box-shadow .15s;
+}
+.option:hover { border-color: #b9c6e0; background: #f8faff; }
+.option .letter {
+  flex: none; width: 2rem; height: 2rem; border-radius: 8px; display: grid; place-items: center;
+  background: var(--soft); color: var(--navy-700); font-weight: 700; font-size: .92rem;
+}
+.option .opt-text { padding-top: .2rem; }
+.option.selected { border-color: var(--navy-700); background: #eef3fd; box-shadow: 0 0 0 1px var(--navy-700) inset; }
+.option.selected .letter { background: var(--navy-800); color: #fff; }
+.tf-options { grid-template-columns: 1fr 1fr; }
+.tf-options .option { align-items: center; justify-content: center; font-weight: 700; font-size: 1.05rem; padding: 1.1rem; }
+.field-list { display: grid; gap: .65rem; }
+.field { display: flex; align-items: center; gap: .75rem; }
+.field .badge { flex: none; width: 2rem; height: 2rem; border-radius: 8px; background: var(--soft); color: var(--navy-700); font-weight: 700; display: grid; place-items: center; font-size: .9rem; }
+.field input[type=text] {
+  flex: 1; min-width: 0; padding: .75rem .9rem; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; font-size: 1rem;
+}
+.field input[type=text]:focus { border-color: var(--navy-700); outline: 3px solid rgba(59, 111, 216, .25); outline-offset: 0; }
+.hint { color: var(--muted); font-size: .85rem; margin-top: .75rem; }
+.q-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 1.25rem; gap: .75rem; flex-wrap: wrap; }
+.controls { display: flex; justify-content: space-between; gap: .75rem; margin-top: 1rem; flex-wrap: wrap; }
+.controls .group { display: flex; gap: .6rem; flex-wrap: wrap; }
+
+.nav-panel { padding: 1.1rem; position: sticky; top: 8.2rem; max-height: calc(100vh - 9.5rem); overflow: auto; }
+.nav-panel h3 { font-size: .95rem; margin-bottom: .6rem; }
+.nav-section { margin-bottom: .9rem; }
+.nav-section h4 { font-size: .74rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: .4rem; }
+.nav-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: .4rem; }
+.qbtn {
+  height: 38px; border-radius: 9px; border: 1.5px solid #cfd7e6; background: #fff; color: var(--muted);
+  font-weight: 700; font-size: .85rem; transition: all .12s;
+}
+.qbtn:hover { border-color: var(--navy-600); color: var(--navy-800); }
+.qbtn.answered { background: var(--navy-800); border-color: var(--navy-800); color: #fff; }
+.qbtn.current { outline: 3px solid var(--blue-focus); outline-offset: 1px; border-color: var(--blue-focus); }
+.qbtn.ok { background: var(--ok); border-color: var(--ok); color: #fff; }
+.qbtn.bad { background: var(--bad); border-color: var(--bad); color: #fff; }
+.qbtn.part { background: #d99a1a; border-color: #d99a1a; color: #fff; }
+.qbtn.none { background: #fff; border-style: dashed; color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: .5rem .9rem; font-size: .78rem; color: var(--muted); margin-top: .75rem; padding-top: .75rem; border-top: 1px solid var(--line); }
+.legend i { display: inline-block; width: .9rem; height: .9rem; border-radius: 4px; vertical-align: -2px; margin-right: .3rem; border: 1.5px solid #cfd7e6; background: #fff; }
+.legend i.a { background: var(--navy-800); border-color: var(--navy-800); }
+.legend i.c { border-color: var(--blue-focus); outline: 2px solid var(--blue-focus); outline-offset: 0; }
+.legend i.ok { background: var(--ok); border-color: var(--ok); }
+.legend i.bad { background: var(--bad); border-color: var(--bad); }
+.legend i.part { background: #d99a1a; border-color: #d99a1a; }
+
+/* ---------- Modal / toast ---------- */
+.overlay { position: fixed; inset: 0; background: rgba(15, 30, 61, .55); display: grid; place-items: center; z-index: 100; padding: 1rem; }
+.modal { background: #fff; border-radius: 16px; width: min(520px, 100%); padding: 1.6rem; box-shadow: 0 20px 60px rgba(0, 0, 0, .35); max-height: 90vh; overflow: auto; }
+.modal h2 { font-size: 1.25rem; margin-bottom: .6rem; }
+.modal .body { color: var(--ink); margin-bottom: 1.25rem; }
+.modal .actions { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: flex-end; }
+.modal .unanswered-list { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .6rem; }
+.modal .unanswered-list span { background: var(--bad-bg); color: var(--bad); padding: .1rem .5rem; border-radius: 6px; font-size: .8rem; font-weight: 700; }
+.toast { position: fixed; left: 50%; bottom: 1.5rem; transform: translateX(-50%); background: var(--navy-900); color: #fff; padding: .7rem 1.2rem; border-radius: 10px; z-index: 120; box-shadow: var(--shadow); font-size: .92rem; max-width: 90vw; }
+
+/* ---------- Results ---------- */
+.results-top { display: grid; grid-template-columns: auto 1fr; gap: 1.75rem; align-items: center; padding: 1.75rem; }
+.ring {
+  --p: 0; width: 150px; height: 150px; border-radius: 50%;
+  background: conic-gradient(var(--navy-700) calc(var(--p) * 1%), var(--soft) 0);
+  display: grid; place-items: center;
+}
+.ring > div { width: 116px; height: 116px; border-radius: 50%; background: #fff; display: grid; place-items: center; text-align: center; }
+.ring .pct { font-size: 1.9rem; font-weight: 800; color: var(--navy-900); line-height: 1; }
+.ring .pct-label { font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.score-big { font-size: 2.2rem; font-weight: 800; color: var(--navy-900); line-height: 1.1; }
+.score-big small { font-size: 1.1rem; color: var(--muted); font-weight: 600; }
+.status-line { margin: .5rem 0 1rem; }
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: .75rem; }
+.stat { background: var(--soft); border-radius: 12px; padding: .75rem 1rem; }
+.stat b { display: block; font-size: 1.5rem; color: var(--navy-900); }
+.stat span { font-size: .8rem; color: var(--muted); }
+.stat.ok b { color: var(--ok); } .stat.bad b { color: var(--bad); } .stat.part b { color: var(--warn); }
+.section-card { padding: 1.5rem; margin-top: 1.25rem; }
+.section-card h2 { font-size: 1.15rem; margin-bottom: 1rem; }
+.cat-row { display: grid; grid-template-columns: 170px 1fr 90px; gap: .9rem; align-items: center; margin-bottom: .8rem; }
+.cat-row .bar { height: 14px; background: var(--soft); border-radius: 999px; overflow: hidden; }
+.cat-row .bar > span { display: block; height: 100%; background: var(--navy-700); border-radius: 999px; }
+.cat-row .score { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.analysis-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+.analysis-grid .box { background: var(--soft); border-radius: 12px; padding: 1rem; }
+.analysis-grid h3 { font-size: .82rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: .4rem; }
+.analysis-grid ul { margin: 0; padding-left: 1.1rem; }
+.analysis-grid li { margin-bottom: .25rem; }
+.filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+.filters .btn.active { background: var(--navy-800); color: #fff; border-color: var(--navy-800); }
+.review-item { border: 1px solid var(--line); border-left: 5px solid var(--line); border-radius: 12px; padding: 1rem 1.2rem; margin-bottom: .9rem; background: #fff; }
+.review-item.ok { border-left-color: var(--ok); }
+.review-item.bad { border-left-color: var(--bad); }
+.review-item.part { border-left-color: #d99a1a; }
+.review-item.none { border-left-color: #8793a8; }
+.review-head { display: flex; justify-content: space-between; align-items: center; gap: .75rem; flex-wrap: wrap; margin-bottom: .5rem; }
+.review-head .where { font-size: .82rem; color: var(--muted); font-weight: 600; }
+.badge-result { padding: .15rem .65rem; border-radius: 999px; font-size: .78rem; font-weight: 800; }
+.badge-result.ok { background: var(--ok-bg); color: var(--ok); }
+.badge-result.bad { background: var(--bad-bg); color: var(--bad); }
+.badge-result.part { background: var(--warn-bg); color: var(--warn); }
+.badge-result.none { background: var(--soft); color: var(--muted); }
+.review-q { font-weight: 600; margin-bottom: .6rem; color: var(--navy-900); }
+.review-line { font-size: .93rem; margin-bottom: .3rem; }
+.review-line .lbl { display: inline-block; min-width: 8.5rem; color: var(--muted); font-weight: 600; font-size: .82rem; text-transform: uppercase; letter-spacing: .04em; }
+.entry-list { margin: .2rem 0 .4rem 0; padding: 0; list-style: none; }
+.entry-list li { font-size: .93rem; padding: .1rem 0; }
+.entry-list .tick { color: var(--ok); font-weight: 800; }
+.entry-list .cross { color: var(--bad); font-weight: 800; }
+.correction { background: var(--ok-bg); color: #165c39; border-radius: 8px; padding: .5rem .75rem; margin: .4rem 0; font-size: .93rem; }
+.explain { background: var(--soft); border-radius: 8px; padding: .55rem .8rem; margin-top: .5rem; font-size: .92rem; color: #33405a; }
+.results-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.25rem; }
+
+/* ---------- Flashcards ---------- */
+.flash-wrap { max-width: 760px; margin: 0 auto; }
+.flashcard {
+  width: 100%; min-height: 320px; padding: 2rem; border-radius: 18px; border: 1px solid var(--line);
+  background: #fff; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: center;
+  align-items: center; text-align: center; gap: .8rem; position: relative; cursor: pointer;
+  transition: background .2s, border-color .2s;
+}
+.flashcard.back { background: #f1f5fd; border-color: #b9c6e0; }
+.flashcard .side-label { position: absolute; top: 1rem; left: 1.25rem; font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.flashcard .content { font-size: 1.3rem; font-weight: 600; color: var(--navy-900); white-space: pre-line; max-width: 60ch; }
+.flashcard.back .content { font-size: 1.08rem; font-weight: 500; text-align: left; }
+.flashcard .tap { position: absolute; bottom: 1rem; font-size: .8rem; color: var(--muted); }
+.flashcard.anim { animation: flip .28s ease; }
+@keyframes flip { from { opacity: .3; transform: rotateX(-18deg) scale(.98); } to { opacity: 1; transform: none; } }
+.flash-controls { display: flex; justify-content: space-between; gap: .75rem; margin-top: 1rem; flex-wrap: wrap; }
+.flash-controls .group { display: flex; gap: .6rem; flex-wrap: wrap; }
+.flash-progress { margin: 1rem 0 1.25rem; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 920px) {
+  .exam-layout { grid-template-columns: 1fr; }
+  .nav-panel { position: static; max-height: none; }
+  .cat-row { grid-template-columns: 1fr 70px; }
+  .cat-row .bar { grid-column: 1 / -1; grid-row: 2; }
+  .results-top { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .stat-grid { width: 100%; }
+}
+@media (max-width: 560px) {
+  body { font-size: 15px; }
+  .container { padding: 0 .85rem; }
+  .q-card { padding: 1.15rem 1rem; }
+  .q-text { font-size: 1.06rem; }
+  .tf-options { grid-template-columns: 1fr; }
+  .controls .btn { flex: 1; }
+  .exam-header .titles { flex-basis: 100%; }
+  .review-line .lbl { display: block; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero { padding: 1.25rem 0 3.5rem; }
+  .exam-header .container { padding-top: .4rem; padding-bottom: .4rem; }
+  .exam-header .subject { display: none; }
+  .exam-layout { grid-template-columns: minmax(0, 1fr) 250px; padding-top: .75rem; }
+  .exam-header { position: static; }
+  .nav-panel { top: .75rem; max-height: calc(100vh - 1.5rem); }
+  .q-card { padding: 1rem 1.2rem; }
+  .q-text { font-size: 1.02rem; margin-bottom: .75rem; }
+  .option { padding: .55rem .8rem; }
+  .flashcard { min-height: 220px; padding: 1.2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+/* ---------- Print ---------- */
+@media print {
+  body { background: #fff; font-size: 11pt; }
+  .no-print, .exam-header, .overlay, .toast { display: none !important; }
+  .card, .review-item { box-shadow: none; }
+  .section-card, .results-top { border: 1px solid #ccc; break-inside: avoid; }
+  .review-item { break-inside: avoid; }
+  .container { max-width: none; padding: 0; }
+  .print-title { display: block !important; }
+  .ring { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .cat-row .bar > span, .badge-result, .correction, .explain { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+.print-title { display: none; margin-bottom: 1rem; }
+
+#qCard:focus { outline: none; }
+.flashcard:focus-visible { outline: 3px solid var(--blue-focus); outline-offset: 3px; }
+
+</style>
+</head>
+<body>
+<noscript>This examination reviewer needs JavaScript enabled.</noscript>
+<div id="app"></div>
+<div id="modalRoot"></div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script>
+(function () {
+'use strict';
+/* ==========================================================================
+   DATA: sections, questions, answer keys, flashcards
+   Source: "Obligation Reviewer – Law on Contracts" (uploaded PDF, 11 pages)
+   ========================================================================== */
+
+const EXAM_TITLE = "Law on Contracts Examination Reviewer";
+const EXAM_SUBJECT = "Obligations and Contracts · New Civil Code of the Philippines";
+
+const SECTIONS = [
+  { key: "mcq",  roman: "I",   title: "Multiple Choice", count: 20, directions: "Choose the single best answer from the four choices." },
+  { key: "id",   roman: "II",  title: "Identification",  count: 15, directions: "Type the term, concept, or principle described by the statement." },
+  { key: "enum", roman: "III", title: "Enumeration",     count: 10, directions: "Fill in one answer per field. Each question is worth up to 1 point, with partial credit." },
+  { key: "tf",   roman: "IV",  title: "True or False",   count: 5,  directions: "Decide whether the statement is true or false." }
+];
+
+const QUESTIONS = [
+  /* ---------------------------- PART I: MULTIPLE CHOICE ---------------------------- */
+  {
+    id: "mc01", type: "mcq", topic: "Stages of a Contract",
+    q: "Which of the following correctly lists the stages of a contract in chronological order?",
+    options: [
+      "Negotiation → Perfection → Consummation",
+      "Perfection → Negotiation → Consummation",
+      "Negotiation → Consummation → Perfection",
+      "Consummation → Perfection → Negotiation"
+    ],
+    answer: 0,
+    explanation: "A contract passes through negotiation (preparation, conception), perfection (birth), and consummation (death or termination), in that order."
+  },
+  {
+    id: "mc02", type: "mcq", topic: "Essential Elements of a Contract",
+    q: "Which of the following is NOT one of the essential elements of a contract?",
+    options: [
+      "Consent of the contracting parties",
+      "Object certain, which is the subject matter",
+      "Cause or consideration",
+      "A written or notarized form"
+    ],
+    answer: 3,
+    explanation: "The essential elements are consent, object certain, and cause (C-O-C). As a general rule, no form is required by law. Form matters only in specific cases: for validity, for enforceability, or to bind third persons."
+  },
+  {
+    id: "mc03", type: "mcq", topic: "Consent: Offer and Acceptance",
+    q: "Mario offers to sell his motorcycle to Luis for ₱80,000. Luis replies, “I accept, but I will pay only ₱70,000.” What is the legal effect of Luis’s reply?",
+    options: [
+      "A perfected contract of sale at ₱80,000",
+      "A perfected contract of sale at ₱70,000",
+      "A counter-offer that Mario may accept or reject",
+      "An implied acceptance of Mario’s offer"
+    ],
+    answer: 2,
+    explanation: "An acceptance must be absolute. A qualified acceptance constitutes a counter-offer, so no contract is perfected unless Mario accepts the new terms."
+  },
+  {
+    id: "mc04", type: "mcq", topic: "Consent: Intervening Events",
+    q: "Ana offers to sell her lot to Ben. Before Ben conveys his acceptance, Ana dies. What is the effect on the offer?",
+    options: [
+      "It remains binding on Ana’s heirs",
+      "It becomes ineffective",
+      "It becomes voidable",
+      "It is merely suspended until the estate is settled"
+    ],
+    answer: 1,
+    explanation: "An offer becomes ineffective upon the death, civil interdiction, insanity, or insolvency of either party before acceptance is conveyed."
+  },
+  {
+    id: "mc05", type: "mcq", topic: "Consent: Option Agreement",
+    q: "Carla gives Dan ten days to decide whether to buy her car, and Dan pays ₱5,000 for that period. On the third day, Carla withdraws her offer. What is the effect of the withdrawal?",
+    options: [
+      "It is valid, because an offer may always be withdrawn before it is accepted",
+      "It is not effective, because the option is founded upon a consideration",
+      "It is valid only if Carla puts the withdrawal in writing",
+      "It is valid, because an option agreement is void until the car is delivered"
+    ],
+    answer: 1,
+    explanation: "When the offerer allows the offeree a certain period to accept, the offer may be withdrawn at any time before acceptance is communicated, except when the option is founded upon a consideration (something paid or promised). Dan paid for the option, so Carla is bound."
+  },
+  {
+    id: "mc06", type: "mcq", topic: "Simulation of Contracts",
+    q: "A and B sign a Deed of Sale of a house stating a price of ₱1.00, but what they truly intend is for A to give the house to B as a donation. What is the status of their agreement?",
+    options: [
+      "Void, because it is absolutely simulated",
+      "A valid sale at the price of ₱1.00",
+      "They are bound by their real agreement, the donation",
+      "Voidable, because of fraud"
+    ],
+    answer: 2,
+    explanation: "This is relative simulation: the parties merely conceal their true agreement, so they are bound by the real agreement. Only absolute simulation, where the parties do not intend to be bound at all, renders the contract void."
+  },
+  {
+    id: "mc07", type: "mcq", topic: "Capacity to Act",
+    q: "Which of the following persons is incapacitated to give consent to a contract?",
+    options: [
+      "A deaf person who knows how to read and write",
+      "A mute person who is able to read and write",
+      "A deaf-mute who does not know how to read and write",
+      "A person with a physical disability who is of sound mind"
+    ],
+    answer: 2,
+    explanation: "Persons incapacitated to give consent are minors, insane or demented persons, deaf or mute persons who do not know how to read and write, and persons under civil interdiction."
+  },
+  {
+    id: "mc08", type: "mcq", topic: "Vices of Consent",
+    q: "Which of the following is NOT a vice of consent?",
+    options: [
+      "Mistake",
+      "Undue influence",
+      "Lesion",
+      "Intimidation"
+    ],
+    answer: 2,
+    explanation: "The vices of consent are mistake, violence, intimidation, undue influence, and fraud (M-V-I-UI-F). Lesion, or inadequacy of cause, does not by itself invalidate a contract."
+  },
+  {
+    id: "mc09", type: "mcq", topic: "Vices of Consent: Undue Influence",
+    q: "Aling Rosa, 82, is frail, forgetful, and entirely dependent on her nephew, who manages her finances. He persuades her to sign over her property for a token amount, taking advantage of her mental weakness. Which vice of consent is most clearly present?",
+    options: [
+      "Violence",
+      "Intimidation",
+      "Undue influence",
+      "Mistake"
+    ],
+    answer: 2,
+    explanation: "Undue influence exists when a person takes improper advantage of power over another’s will, depriving that person of reasonable freedom of choice. Circumstances to consider include confidential or family relations, mental weakness, ignorance, and financial distress."
+  },
+  {
+    id: "mc10", type: "mcq", topic: "Vices of Consent: Fraud",
+    q: "A seller of a used phone says, “This is the best phone in town!” The buyer, who had every chance to inspect the phone, later claims fraud. Under the Civil Code, the seller’s statement is:",
+    options: [
+      "Fraud that makes the contract voidable",
+      "Fraud that makes the contract void",
+      "Not fraud, because of the principle of tolerated fraud",
+      "Not fraud only if the seller is an expert"
+    ],
+    answer: 2,
+    explanation: "Under Art. 1340, the usual exaggerations in trade, when the other party had an opportunity to know the facts, are not in themselves fraudulent."
+  },
+  {
+    id: "mc11", type: "mcq", topic: "Object Certain",
+    q: "Juan, whose father is still alive, sells to Pedro his expected share in his father’s estate. What is the status of this contract?",
+    options: [
+      "Valid, because Juan will eventually inherit",
+      "Voidable",
+      "Void, because a future inheritance cannot be the subject matter of a valid contract",
+      "Unenforceable"
+    ],
+    answer: 2,
+    explanation: "A future inheritance cannot be the object of a valid contract (except where the law expressly authorizes it), because the seller owns no inheritance while his predecessor lives."
+  },
+  {
+    id: "mc12", type: "mcq", topic: "Cause or Consideration",
+    q: "A businessman gives a rent-free apartment to a former employee out of appreciation for the employee’s past loyal service, although he was under no obligation to do so. The cause of this contract is:",
+    options: [
+      "Onerous",
+      "Gratuitous",
+      "Remuneratory",
+      "Absent"
+    ],
+    answer: 2,
+    explanation: "A remuneratory cause is a service or benefit already rendered. The giving is a reward or an act of appreciation, not payment of something owed. A purely gratuitous cause is mere liberality with no past service behind it."
+  },
+  {
+    id: "mc13", type: "mcq", topic: "Cause or Consideration",
+    q: "Which of the following statements about cause or consideration is CORRECT?",
+    options: [
+      "Absence of cause confers no right and produces no legal effect.",
+      "Failure of cause renders the contract void.",
+      "Falsity of cause renders the contract void in every case.",
+      "Illegality of cause makes the contract merely voidable."
+    ],
+    answer: 0,
+    explanation: "Absence of cause confers no right and produces no legal effect. Failure of cause does not render the contract void. Illegality of cause makes the contract null and void. Falsity of cause makes it void unless the parties show another cause that is true and lawful."
+  },
+  {
+    id: "mc14", type: "mcq", topic: "Forms of Contracts",
+    q: "Which of the following agreements is covered by the Statute of Frauds and is therefore unenforceable unless it is in writing or evidenced by a note or memorandum?",
+    options: [
+      "A special promise to answer for the debt, default, or miscarriage of another",
+      "A mutual promise to marry",
+      "A lease of a room for six months",
+      "A sale of goods for ₱300 with nothing paid or delivered"
+    ],
+    answer: 0,
+    explanation: "Art. 1403(2) covers a special promise to answer for the debt of another, among others. A mutual promise to marry is excluded. A lease is covered only if it is for longer than one year. A sale of goods is covered only if the price is not less than ₱500."
+  },
+  {
+    id: "mc15", type: "mcq", topic: "Principle of Relativity",
+    q: "Dante dies leaving property worth ₱1,000,000 and a valid contractual debt of ₱3,000,000. His only heir, Elena, receives the property. Under the principle of relativity, how much is Elena liable for?",
+    options: [
+      "₱3,000,000, because she steps into Dante’s shoes",
+      "Up to ₱1,000,000, the value of the property she received",
+      "Nothing, because contracts bind only the original parties",
+      "₱2,000,000, the difference between the debt and the property"
+    ],
+    answer: 1,
+    explanation: "Contracts take effect between the parties, their assigns and heirs. However, the heir is not liable beyond the value of the property he received from the decedent."
+  },
+  {
+    id: "mc16", type: "mcq", topic: "Exceptions to Relativity",
+    q: "Which of the following is NOT a requisite of a stipulation pour autrui?",
+    options: [
+      "The stipulation is in favor of a third person.",
+      "The third person has communicated his acceptance.",
+      "Neither contracting party bears the legal representation or authorization of the third person.",
+      "The benefit conferred is merely an incidental benefit or interest of the third person."
+    ],
+    answer: 3,
+    explanation: "The favor must be clearly and deliberately conferred by the contracting parties. A merely incidental benefit or interest does not qualify."
+  },
+  {
+    id: "mc17", type: "mcq", topic: "Exceptions to Relativity",
+    q: "Zeny knows that Aldo and Berto have a valid contract. Without any legal justification, she persuades Berto to break it, and Aldo suffers loss. Under which rule is Zeny liable for damages?",
+    options: [
+      "Accion directa",
+      "Accion pauliana",
+      "Tortious interference with contractual relations",
+      "Stipulation pour autrui"
+    ],
+    answer: 2,
+    explanation: "Under Art. 1314, any third person who induces another to violate his contract is liable for damages. The requisites are a valid contract, the third person’s knowledge of it, and interference without legal justification."
+  },
+  {
+    id: "mc18", type: "mcq", topic: "Rescissible Contracts",
+    q: "Which of the following is a rescissible contract?",
+    options: [
+      "A contract entered into by a guardian for his ward, not approved by the court, in which the ward suffers lesion of more than one-fourth of the value of the object",
+      "A contract in which one party’s consent was obtained through intimidation",
+      "A contract that is absolutely simulated",
+      "A contract entered into in another person’s name by someone with no authority"
+    ],
+    answer: 0,
+    explanation: "Contracts by guardians whose wards suffer lesion of more than ¼ of the value of the object are rescissible. The others are voidable (intimidation), void (absolute simulation), and unenforceable (no authority)."
+  },
+  {
+    id: "mc19", type: "mcq", topic: "Voidable Contracts",
+    q: "Maria was induced by fraud to sign a contract and discovered the fraud on 1 March 2025. Her four-year period to file an action for annulment is counted from:",
+    options: [
+      "The date the contract was executed",
+      "The date she discovered the fraud",
+      "The date the contract is consummated",
+      "The date the other party is notified of her intent to sue"
+    ],
+    answer: 1,
+    explanation: "In cases of mistake or fraud, the four-year period runs from discovery. For intimidation, violence, or undue influence, it runs from the time these cease. For minors and incapacitated persons, it runs from the time the guardianship ceases."
+  },
+  {
+    id: "mc20", type: "mcq", topic: "Unenforceable Contracts",
+    q: "Rico signs a contract to buy goods in the name of Sam, without any authority from Sam. What is the status of the contract?",
+    options: [
+      "Void, and it can never be ratified",
+      "Voidable, and Sam may annul it within four years",
+      "Unenforceable, but Sam may ratify it expressly or impliedly before the other party revokes it",
+      "Rescissible, because Sam may suffer economic damage"
+    ],
+    answer: 2,
+    explanation: "A contract entered into in another’s name by one without authority is unenforceable unless ratified by the person on whose behalf it was made, before the other contracting party revokes it. (Exception: a sale of land by an agent must be in writing, otherwise it is void.)"
+  },
+
+  /* ---------------------------- PART II: IDENTIFICATION ---------------------------- */
+  {
+    id: "id01", type: "id", topic: "Stages of a Contract",
+    q: "The stage in the life of a contract, regarded as its “birth,” at which the meeting of the minds of the parties occurs.",
+    display: "Perfection",
+    accept: ["perfection", "perfection stage"],
+    explanation: "Stages: negotiation (preparation), perfection (birth), and consummation (death or termination). A contract is perfected at the meeting of the minds."
+  },
+  {
+    id: "id02", type: "id", topic: "Capacity to Act",
+    q: "The fitness to be the subject of legal relations, inherent in every natural person and lost only through death.",
+    display: "Juridical capacity",
+    accept: ["juridical capacity", "juridical"],
+    explanation: "Juridical capacity is inherent in every natural person. Incapacity of this kind makes the contract void."
+  },
+  {
+    id: "id03", type: "id", topic: "Capacity to Act",
+    q: "The power to do acts with legal effect, which is acquired and may be lost.",
+    display: "Capacity to act (legal capacity)",
+    accept: ["capacity to act", "legal capacity", "capacity to act or legal capacity", "capacity to act legal capacity"],
+    explanation: "Capacity to act, or legal capacity, is acquired and may be lost. A defect in it makes the contract voidable, not void."
+  },
+  {
+    id: "id04", type: "id", topic: "Simulation of Contracts",
+    q: "The kind of simulation in which one or both parties do not intend to be bound by the contract at all, such as a “joking” contract of sale, so that the contract is void.",
+    display: "Absolute simulation",
+    accept: ["absolute simulation", "absolutely simulated", "absolute simulation of contract"],
+    explanation: "Absolute simulation renders the contract void. In relative simulation, the parties are bound by their real agreement."
+  },
+  {
+    id: "id05", type: "id", topic: "Vices of Consent",
+    q: "The vice of consent that exists when serious or irresistible force is employed to wrest consent.",
+    display: "Violence",
+    accept: ["violence"],
+    explanation: "Violence involves serious or irresistible force used to obtain consent. It makes the contract voidable."
+  },
+  {
+    id: "id06", type: "id", topic: "Vices of Consent",
+    q: "The vice of consent present when a contracting party is compelled by a reasonable and well-grounded fear of an imminent and grave evil upon his person or property, or that of his spouse, descendants, or ascendants.",
+    display: "Intimidation",
+    accept: ["intimidation"],
+    explanation: "This is the definition of intimidation. It makes the contract voidable."
+  },
+  {
+    id: "id07", type: "id", topic: "Cause or Consideration",
+    q: "The kind of cause in a contract that is mere liberality of the benefactor, one-sided, with no return to expect.",
+    display: "Gratuitous",
+    accept: ["gratuitous", "gratuitous cause"],
+    explanation: "Onerous: give and take. Gratuitous: mere liberality. Remuneratory: a reward for a service or benefit already rendered."
+  },
+  {
+    id: "id08", type: "id", topic: "Real vs. Consensual Contracts",
+    q: "The classification of contracts, such as deposit, pledge, commodatum, and loan, that are perfected only upon delivery of the object.",
+    display: "Real contracts",
+    accept: ["real contracts", "real contract"],
+    explanation: "In real contracts, delivery is an essential element of perfection. Consensual contracts are perfected by mere consent."
+  },
+  {
+    id: "id09", type: "id", topic: "Principle of Relativity",
+    q: "The Latin maxim meaning “a thing done between others does not harm or benefit others,” which underlies the rule that contracts bind only the parties, their assigns, and heirs.",
+    display: "Res inter alios acta aliis neque nocet prodest",
+    accept: ["res inter alios acta", "res inter alios acta aliis neque nocet prodest", "res inter alios acta aliis neque nocit prodest", "res inter alios"],
+    explanation: "A contract can neither favor nor prejudice third persons. This is the principle of relativity under Art. 1311."
+  },
+  {
+    id: "id10", type: "id", topic: "Exceptions to Relativity",
+    q: "A stipulation in favor of a third person, which the third person may demand if he has accepted it before it could be revoked (Art. 1311, par. 2).",
+    display: "Stipulation pour autrui",
+    accept: ["stipulation pour autrui", "stipulacion pour autrui", "pour autrui", "stipulations pour autrui"],
+    explanation: "The benefit must be clearly and deliberately conferred, be only part of the contract, and be accepted by the third person."
+  },
+  {
+    id: "id11", type: "id", topic: "Exceptions to Relativity",
+    q: "The action by which creditors may rescind contracts intended to defraud them, even though they did not take part in those contracts (Art. 1313).",
+    display: "Accion pauliana",
+    accept: ["accion pauliana", "action pauliana", "pauliana", "accion paulina"],
+    explanation: "Accion pauliana protects creditors against contracts made in fraud of their rights."
+  },
+  {
+    id: "id12", type: "id", topic: "Characteristics of a Contract",
+    q: "The characteristic of a contract, under Art. 1308, by which its validity or compliance cannot be left to the will of one of the contracting parties.",
+    display: "Mutuality",
+    accept: ["mutuality", "principle of mutuality"],
+    explanation: "Mutuality reflects the essential equality of the parties: it is repugnant to bind one party and leave the other free."
+  },
+  {
+    id: "id13", type: "id", topic: "Defective Contracts",
+    q: "The class of defective contract that is valid and binding until annulled by a proper action in court, and whose defect is caused by incapacity or a vice of consent.",
+    display: "Voidable contract",
+    accept: ["voidable contract", "voidable contracts", "voidable", "annullable contract"],
+    explanation: "Voidable contracts (Art. 1390) have all the essential requisites but are subject to annulment, and they can be ratified."
+  },
+  {
+    id: "id14", type: "id", topic: "Defective Contracts",
+    q: "The act by which a party voluntarily adopts or approves a defective or unauthorized act or contract, cleansing the contract of its defects from the moment it was constituted.",
+    display: "Ratification",
+    accept: ["ratification", "ratification of contract"],
+    explanation: "Ratification may be express or implied. It extinguishes the right to annul."
+  },
+  {
+    id: "id15", type: "id", topic: "Nature of Contracts",
+    q: "The article of the New Civil Code that defines a contract as a meeting of minds between two parties whereby one binds himself, with respect to the other, to do something or to render some service.",
+    display: "Article 1305",
+    accept: ["article 1305", "art 1305", "1305", "art 1305 ncc", "article 1305 ncc", "article 1305 of the new civil code"],
+    keys: ["1305"],
+    explanation: "Art. 1305 of the New Civil Code (NCC) defines a contract."
+  },
+
+  /* ---------------------------- PART III: ENUMERATION ---------------------------- */
+  {
+    id: "en01", type: "enum", topic: "Stages of a Contract",
+    q: "Enumerate the three (3) stages of a contract.",
+    required: 3,
+    items: [
+      { label: "Negotiation (preparation / conception / generation)", accept: ["negotiation", "preparation", "conception", "generation", "generacion"], keys: ["negotiat", "prepar", "concept", "generac", "generat"] },
+      { label: "Perfection (birth)", accept: ["perfection", "birth"], keys: ["perfect", "birth"] },
+      { label: "Consummation (death / termination)", accept: ["consummation", "death", "termination"], keys: ["consummat", "terminat", "death"] }
+    ],
+    explanation: "N-P-C: negotiation, perfection, consummation."
+  },
+  {
+    id: "en02", type: "enum", topic: "Essential Elements of a Contract",
+    q: "Enumerate the three (3) essential elements of a contract.",
+    required: 3,
+    items: [
+      { label: "Consent of the contracting parties", accept: ["consent"], keys: ["consent"] },
+      { label: "Object certain (subject matter)", accept: ["object", "subject matter"], keys: ["object", "subject matter"] },
+      { label: "Cause or consideration", accept: ["cause", "consideration"], keys: ["cause", "consideration"] }
+    ],
+    explanation: "C-O-C: consent, object certain, cause or consideration."
+  },
+  {
+    id: "en03", type: "enum", topic: "Vices of Consent",
+    q: "Enumerate the five (5) vices of consent.",
+    required: 5,
+    items: [
+      { label: "Mistake", accept: ["mistake", "error"], keys: ["mistak"] },
+      { label: "Violence", accept: ["violence"], keys: ["violen"] },
+      { label: "Intimidation", accept: ["intimidation"], keys: ["intimidat"] },
+      { label: "Undue influence", accept: ["undue influence"], keys: ["undue", "influence"] },
+      { label: "Fraud", accept: ["fraud"], keys: ["fraud"] }
+    ],
+    explanation: "M-V-I-UI-F: mistake, violence, intimidation, undue influence, fraud."
+  },
+  {
+    id: "en04", type: "enum", topic: "Capacity to Act",
+    q: "Enumerate the four (4) classes of persons who are incapacitated to give consent to a contract.",
+    required: 4,
+    items: [
+      { label: "Minors", accept: ["minors", "minor"], keys: ["minor"] },
+      { label: "Insane or demented persons", accept: ["insane", "demented", "insane or demented persons"], keys: ["insan", "dement"] },
+      { label: "Deaf or mute persons who do not know how to read and write", accept: ["deaf mute", "deaf or mute"], keys: ["deaf", "mute"] },
+      { label: "Persons under civil interdiction", accept: ["civil interdiction"], keys: ["interdiction"] }
+    ],
+    explanation: "These persons suffer absolute incapacity under the rules on capacity to act."
+  },
+  {
+    id: "en05", type: "enum", topic: "Characteristics of a Contract",
+    q: "Enumerate the five (5) characteristics (basic principles) of a contract.",
+    required: 5,
+    items: [
+      { label: "Obligatoriness", accept: ["obligatoriness", "obligatory force"], keys: ["obligator"] },
+      { label: "Autonomy", accept: ["autonomy", "freedom to contract", "freedom to stipulate"], keys: ["autonom", "freedom to"] },
+      { label: "Relativity", accept: ["relativity", "privity of contract"], keys: ["relativ", "privity"] },
+      { label: "Consensuality", accept: ["consensuality"], keys: ["consensual"] },
+      { label: "Mutuality", accept: ["mutuality"], keys: ["mutual"] }
+    ],
+    explanation: "O-A-R-C-M: obligatoriness, autonomy, relativity, consensuality, mutuality."
+  },
+  {
+    id: "en06", type: "enum", topic: "Defective Contracts",
+    q: "Enumerate the four (4) kinds of defective contracts.",
+    required: 4,
+    items: [
+      { label: "Rescissible contracts", accept: ["rescissible", "rescissible contract", "rescissible contracts"], keys: ["rescis", "rescind"] },
+      { label: "Voidable contracts", accept: ["voidable", "voidable contract", "voidable contracts", "annullable"], keys: ["voidable", "annullable"] },
+      { label: "Unenforceable contracts", accept: ["unenforceable", "unenforceable contract", "unenforceable contracts"], keys: ["unenforce"] },
+      { label: "Void contracts", accept: ["void", "void contract", "void contracts", "inexistent", "inexistent contract", "inexistent contracts", "void and inexistent", "null and void"], keys: [] }
+    ],
+    explanation: "Rescissible, voidable, unenforceable, and void."
+  },
+  {
+    id: "en07", type: "enum", topic: "Vices of Consent: Undue Influence",
+    q: "Enumerate the four (4) circumstances to be considered in determining the existence of undue influence (Art. 1337).",
+    required: 4,
+    items: [
+      { label: "Confidential, family, spiritual, and other relations between the parties", accept: ["relations between the parties", "relations"], keys: ["relation", "confidential", "family", "spiritual"] },
+      { label: "Mental weakness", accept: ["mental weakness"], keys: ["mental", "weakness"] },
+      { label: "Ignorance", accept: ["ignorance"], keys: ["ignoran"] },
+      { label: "Financial distress", accept: ["financial distress"], keys: ["financial", "distress"] }
+    ],
+    explanation: "Art. 1337 lists these four circumstances."
+  },
+  {
+    id: "en08", type: "enum", topic: "Exceptions to Relativity",
+    q: "Enumerate the five (5) exceptions to the rule on privity of contracts (principle of relativity).",
+    required: 5,
+    items: [
+      { label: "Stipulation pour autrui (Art. 1311[2])", accept: ["stipulation pour autrui", "pour autrui"], keys: ["pour autrui", "stipulation", "1311"] },
+      { label: "Accion directa", accept: ["accion directa", "action directa"], keys: ["directa", "direct action"] },
+      { label: "Third person in possession of the object of the contract (Art. 1312)", accept: ["third person in possession"], keys: ["possession", "1312"] },
+      { label: "Fraud of creditors by contracting parties (accion pauliana, Art. 1313)", accept: ["accion pauliana", "fraud of creditors", "pauliana"], keys: ["pauliana", "fraud of creditor", "defraud", "1313"] },
+      { label: "Tortious interference (Art. 1314)", accept: ["tortious interference", "interference with contractual relations"], keys: ["tortious", "interference", "1314"] }
+    ],
+    explanation: "These are the exceptions that allow a contract to affect third persons."
+  },
+  {
+    id: "en09", type: "enum", topic: "Rescissible Contracts",
+    q: "Enumerate the four (4) cases of rescissible contracts.",
+    required: 4,
+    items: [
+      { label: "Contracts entered into on behalf of wards by guardians, when the ward suffers lesion of more than ¼ of the value of the object", accept: ["guardian", "wards"], keys: ["guardian", "ward"] },
+      { label: "Contracts entered into in representation of absentees, when the absentee suffers lesion of more than ¼", accept: ["absentees"], keys: ["absent"] },
+      { label: "Contracts undertaken in fraud of creditors", accept: ["fraud of creditors"], keys: ["creditor", "defraud"] },
+      { label: "Contracts which refer to things under litigation", accept: ["things under litigation"], keys: ["litigat"] }
+    ],
+    explanation: "These four cases are the ones the Code recognizes as rescissible."
+  },
+  {
+    id: "en10", type: "enum", topic: "Void Contracts",
+    q: "Under Art. 1409, contracts are inexistent and void from the beginning. Enumerate any four (4) of the seven (7) kinds of void contracts.",
+    required: 4,
+    items: [
+      { label: "Those whose cause, object, or purpose is contrary to law, morals, good customs, public order, or public policy", accept: [], keys: ["contrary to law", "morals", "good customs", "public order", "public policy", "illegal", "unlawful"] },
+      { label: "Those which are absolutely simulated or fictitious", accept: [], keys: ["simulat", "fictitious"] },
+      { label: "Those whose cause or object did not exist at the time of the transaction", accept: [], keys: ["did not exist", "non existent", "nonexistent", "not exist", "no existence"] },
+      { label: "Those whose object is outside the commerce of men", accept: [], keys: ["commerce"] },
+      { label: "Those which contemplate an impossible service", accept: [], keys: ["impossible"] },
+      { label: "Those where the intention of the parties relative to the principal object cannot be ascertained", accept: [], keys: ["ascertain", "intention of the parties", "cannot be determined"] },
+      { label: "Those expressly prohibited or declared void by law", accept: [], keys: ["prohibited", "declared void"] }
+    ],
+    explanation: "Art. 1409 lists seven kinds of void contracts. Any four correct entries earn full credit."
+  },
+
+  /* ---------------------------- PART IV: TRUE OR FALSE ---------------------------- */
+  {
+    id: "tf01", type: "tf", topic: "Consent: Offer and Acceptance",
+    q: "A qualified acceptance of an offer constitutes a counter-offer.",
+    answer: true,
+    explanation: "An acceptance must be absolute. If it changes the terms, it is a counter-offer."
+  },
+  {
+    id: "tf02", type: "tf", topic: "Unenforceable Contracts",
+    q: "A contract in which both parties are incapable of giving consent is enforceable.",
+    answer: false,
+    correction: "A contract in which both parties are incapable of giving consent is unenforceable unless it is ratified (for example, when both parties are minors).",
+    explanation: "Art. 1403(3) classifies contracts where both parties are incapable of giving consent as unenforceable. If only one party is incapacitated, the contract is voidable."
+  },
+  {
+    id: "tf03", type: "tf", topic: "Void Contracts",
+    q: "A void contract may be ratified by the parties, and the right to set up the defense of illegality may be waived.",
+    answer: false,
+    correction: "A void contract cannot be ratified, and the right to set up the defense of illegality cannot be waived (Art. 1409).",
+    explanation: "Void contracts produce no effect, and the action or defense for declaring their inexistence does not prescribe."
+  },
+  {
+    id: "tf04", type: "tf", topic: "Forms of Contracts",
+    q: "A donation of personal property exceeding ₱5,000 must be in writing for the donation to be valid.",
+    answer: true,
+    explanation: "Form is required for validity in donations of real property (a public document) and donations of personal property exceeding ₱5,000 (in writing)."
+  },
+  {
+    id: "tf05", type: "tf", topic: "Rescissible Contracts",
+    q: "Rescission is a principal remedy that may be availed of even if the injured party has other legal means to obtain redress for the damage.",
+    answer: false,
+    correction: "Rescission is only a subsidiary remedy. It may be availed of only if the injured party has no other legal means to obtain redress for the damage.",
+    explanation: "One of the requisites of rescission is that there is no other legal remedy to obtain reparation for the damage."
+  }
+];
+
+/* ---------------------------- FLASHCARDS ---------------------------- */
+const FLASHCARDS = [
+  ["Article 1305: definition of a contract", "A meeting of minds between two parties whereby one binds himself, with respect to the other, to do something or to render some service."],
+  ["Stages of a contract (N-P-C)", "1. Negotiation (preparation / conception / generation)\n2. Perfection (birth)\n3. Consummation (death / termination)"],
+  ["Essential elements of a contract (C-O-C)", "1. Consent of the contracting parties\n2. Object certain (the subject matter)\n3. Cause or consideration (the “why”)"],
+  ["How is consent manifested?", "By the meeting of the offer and the acceptance upon the thing and the cause which are to constitute the contract."],
+  ["Rules on offer and acceptance", "The offer must be certain. The acceptance must be absolute. A qualified acceptance is a counter-offer. Acceptance may be express or implied. The offerer may fix the time, place, and manner of acceptance, and these must be complied with."],
+  ["Express vs. implied acceptance", "Express: stated outright in words.\nImplied: not stated in words, but shown by actions that indicate the offer is accepted."],
+  ["Intervening events that make an offer ineffective", "Death, civil interdiction, insanity, or insolvency of either party before acceptance is conveyed."],
+  ["Option agreement", "The offerer gives the offeree a certain period to accept. The offer may be withdrawn at any time before acceptance, except when the option is founded upon a consideration (something paid or promised)."],
+  ["Absolute simulation", "One or both parties did not intend to be bound by the contract at all. The contract is void. Example: A and B “jokingly” enter into a contract of sale."],
+  ["Relative simulation", "The parties merely conceal their true agreement, so they are bound by their real agreement. Example: a Deed of Sale stating ₱1.00 as the price, when the real agreement is a donation."],
+  ["Juridical capacity", "The fitness to be the subject of legal relations. It is inherent in every natural person and is lost only through death. Incapacity of this kind makes the contract void."],
+  ["Capacity to act (legal capacity)", "The power to do acts with legal effect. It is acquired and may be lost. Incapacity here makes the contract voidable."],
+  ["Absolute vs. relative incapacity", "Absolute: the party cannot give consent in any contract, with anyone, over anything.\nRelative: the person is prohibited from entering specific contracts, in a certain capacity, or over specific things."],
+  ["Persons incapacitated to give consent", "Minors; insane or demented persons; deaf or mute persons who do not know how to read and write; persons under civil interdiction."],
+  ["Both parties are incapacitated: status of the contract?", "Unenforceable (Art. 1403[3]), unless ratified. Example: both parties are minors."],
+  ["Vices of consent (M-V-I-UI-F)", "Mistake, Violence, Intimidation, Undue influence, Fraud."],
+  ["When does mistake make a contract voidable?", "When it pertains to the object, or to the principal conditions that moved a party to contract, or to the identity or qualifications of the parties, or when it concerns a legal effect that frustrates the parties’ agreement and is mutual."],
+  ["Violence", "Serious or irresistible force is employed to wrest consent."],
+  ["Intimidation", "A party is compelled by a reasonable and well-grounded fear of an imminent and grave evil upon his person or property, or that of his spouse, descendants, or ascendants, to give consent."],
+  ["Undue influence (Art. 1337)", "A person takes improper advantage of his power over another’s will, depriving that person of reasonable freedom of choice.\nCircumstances: confidential, family, spiritual, or other relations; mental weakness; ignorance; financial distress."],
+  ["Fraud", "Through insidious words or machinations of one party, the other is induced to enter into a contract which, without them, he would not have agreed to."],
+  ["Situations where there is NO fraud", "1. Failure to disclose facts when there is no duty to reveal them\n2. Tolerated fraud: usual trade exaggerations (Art. 1340)\n3. Mere opinion, unless by an expert who is relied upon (Art. 1341)\n4. Misrepresentation by a third person, unless it creates a substantial and mutual mistake (Art. 1342)\n5. Misrepresentation made in good faith (Art. 1343)"],
+  ["Requisites of the object (subject matter)", "Within the commerce of man; transmissible; not contrary to law, morals, good customs, public order, or public policy; not impossible; determinate as to kind or determinable without a new agreement."],
+  ["Future inheritance as the object of a contract", "It cannot be the subject matter of a valid contract, because the seller owns no inheritance while his predecessor lives."],
+  ["Onerous cause", "Each party gives or promises a thing or service in exchange for the other’s prestation. It is a give-and-take arrangement."],
+  ["Gratuitous cause", "Mere liberality of the benefactor. It is one-sided, with no return to expect."],
+  ["Remuneratory cause", "A service or benefit already rendered. The giving is a reward or an expression of appreciation, not payment of an obligation."],
+  ["Rules on cause or consideration", "Absence: no right, no legal effect.\nFailure: does not render the contract void.\nIllegality: null and void.\nFalsity: void, unless another true and lawful cause is shown.\nLesion or inadequacy: does not invalidate, unless there is fraud, mistake, or undue influence; a donation or other contract was intended; or the law provides otherwise."],
+  ["Real contracts", "Perfected by delivery of the object: deposit, pledge, commodatum, and loan (mutuum)."],
+  ["General rule on form of contracts, and its exceptions", "General rule: no form is required.\nExceptions: form required for validity, for enforceability, or to bind third persons."],
+  ["Form required for VALIDITY", "1. Donation of real property (public document)\n2. Donation of personal property exceeding ₱5,000 (in writing)\n3. Stipulation to pay interest on loans (in writing)\n4. Sale or transfer of large cattle (public instrument, registered, with a certificate of transfer)"],
+  ["Form required for ENFORCEABILITY (Statute of Frauds)", "Agreements not to be performed within a year; a special promise to answer for another’s debt; agreements in consideration of marriage (other than a mutual promise to marry); sale of goods priced at ₱500 or more; a lease for longer than one year or a sale of real property; a representation as to the credit of a third person."],
+  ["Form required to BIND THIRD PERSONS", "Acts and contracts creating, transmitting, modifying, or extinguishing real rights over immovables; cession, repudiation, or renunciation of hereditary rights or conjugal partnership rights; powers to administer property; cession of actions or rights arising from a public document."],
+  ["Characteristics of a contract (O-A-R-C-M)", "Obligatoriness, Autonomy, Relativity, Consensuality, Mutuality."],
+  ["Obligatoriness", "Obligations arising from contracts have the force of law between the parties and must be complied with in good faith."],
+  ["Autonomy (Art. 1306)", "Parties may establish any stipulations, clauses, terms, and conditions they deem convenient, provided they are not contrary to law, morals, good customs, public order, or public policy."],
+  ["Relativity (Art. 1311)", "Contracts take effect only between the parties, their assigns, and heirs. Res inter alios acta aliis neque nocet prodest: a thing done between others does not harm or benefit others. An heir is not liable beyond the value of the property received from the decedent."],
+  ["Contracting in the name of another (Art. 1317)", "No one may contract in another’s name without authority or legal representation. Such a contract is unenforceable unless ratified, expressly or impliedly, before the other party revokes it."],
+  ["Exceptions to privity of contracts", "1. Stipulation pour autrui (Art. 1311[2])\n2. Accion directa\n3. Third person in possession of the object (Art. 1312)\n4. Fraud of creditors / accion pauliana (Art. 1313)\n5. Tortious interference (Art. 1314)"],
+  ["Requisites of stipulation pour autrui", "1. A stipulation in favor of a third person\n2. It is only part, not the whole, of the contract\n3. The parties clearly and deliberately conferred the favor\n4. The benefit is not merely incidental\n5. The third person communicated acceptance\n6. Neither party bears the third person’s representation"],
+  ["Accion directa", "A creditor is authorized by statute to sue on his debtor’s contract. Examples: a lessor against a sublessee (Arts. 1651–1652); a contractor’s laborers against the owner of the work (Art. 1729)."],
+  ["Accion pauliana (Art. 1313)", "Creditors may rescind contracts intended to defraud them, even though they did not take part in them."],
+  ["Tortious interference (Art. 1314)", "A third person who induces another to violate his contract is liable for damages. Requisites: a valid contract; the third person’s knowledge of it; interference without legal justification."],
+  ["Consensuality (Art. 1315)", "Contracts are perfected by mere consent. Exceptions: real contracts (perfected by delivery) and solemn contracts (perfected by compliance with the required formalities)."],
+  ["Mutuality (Art. 1308)", "The contract must bind both parties; its validity or compliance cannot be left to the will of one of them. Any modification must be mutually agreed upon, otherwise it has no binding effect."],
+  ["Four kinds of defective contracts", "Rescissible, voidable, unenforceable, and void."],
+  ["Rescissible contracts: nature", "Valid and enforceable, but they may be rescinded because of economic damage (lesion) to a party or a third person. Rescission is only a subsidiary remedy."],
+  ["Cases of rescissible contracts", "1. Guardians’ contracts for wards with lesion of more than ¼\n2. Contracts for absentees with lesion of more than ¼\n3. Contracts in fraud of creditors\n4. Contracts on things under litigation"],
+  ["Rescission: period and exceptions", "Four years from the date of the contract. For persons under guardianship, the period starts from the termination of the incapacity. For absentees, it starts from the time the domicile is known."],
+  ["Voidable contracts (Art. 1390)", "Valid and binding until annulled in court. The defect is incapacity of a party or a vice of consent. They may be ratified, and no economic damage is needed for annulment."],
+  ["Period to file annulment (four years)", "Intimidation, violence, undue influence: from when they cease.\nMistake or fraud: from discovery.\nMinors or incapacitated persons: from when the guardianship ceases."],
+  ["Ratification", "Voluntary adoption or approval of a defective or unauthorized act or contract. It cleanses the contract of defects from the moment it was constituted and extinguishes the right to annul. It may be express or implied."],
+  ["Unenforceable contracts (Art. 1403)", "Cannot be enforced in court unless ratified:\n1. Contracts in another’s name without authority or beyond powers\n2. Contracts failing the Statute of Frauds\n3. Contracts where both parties are incapable of giving consent"],
+  ["Void contracts (Art. 1409)", "Inexistent from the beginning:\n1. Cause, object, or purpose contrary to law, morals, good customs, public order, or public policy\n2. Absolutely simulated or fictitious\n3. Cause or object did not exist at the time\n4. Object outside the commerce of men\n5. Impossible service\n6. Intention on the principal object cannot be ascertained\n7. Expressly prohibited or declared void by law"],
+  ["Characteristics of void contracts", "No force or effect; cannot be ratified; the defense of illegality cannot be waived; the action or defense for declaring inexistence does not prescribe; illegality cannot be invoked by third persons whose interests are not directly affected; cannot give rise to a valid contract."],
+  ["Contracts expressly prohibited or declared void by law", "Contracts on future inheritance (except as authorized); sale of property between spouses (except under separation of property); purchases by disqualified persons (guardians, agents, executors, administrators, public officers, judges, lawyers, etc.); donations between spouses during marriage (except moderate gifts on family rejoicings); testamentary provisions in favor of a disqualified person; stipulations that household service is without compensation (Art. 1689); financial interest of Members of Congress in government contracts."]
+].map(function (pair) { return { front: pair[0], back: pair[1] }; });
+
+/* ==========================================================================
+   APPLICATION LOGIC
+   ========================================================================== */
+
+/* ---------- Constants & lookups ---------- */
+const STORAGE_KEY = "contractsReviewer.exam.v1";
+const TOTAL_QUESTIONS = QUESTIONS.length;
+const QUESTION_BY_ID = {};
+QUESTIONS.forEach(function (q) { QUESTION_BY_ID[q.id] = q; });
+const SECTION_BY_KEY = {};
+SECTIONS.forEach(function (s) { SECTION_BY_KEY[s.key] = s; });
+const LETTERS = ["A", "B", "C", "D"];
+
+/* ---------- Small utilities ---------- */
+function esc(value) {
+  return String(value).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+
+function randomInt(maxExclusive) {
+  if (window.crypto && window.crypto.getRandomValues) {
+    var buf = new Uint32Array(1);
+    window.crypto.getRandomValues(buf);
+    return buf[0] % maxExclusive;
+  }
+  return Math.floor(Math.random() * maxExclusive);
+}
+
+/** Fisher–Yates shuffle that returns a new array. */
+function shuffled(array) {
+  var copy = array.slice();
+  for (var i = copy.length - 1; i > 0; i--) {
+    var j = randomInt(i + 1);
+    var tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+  }
+  return copy;
+}
+
+function formatPoints(n) {
+  return String(Math.round(n * 100) / 100);
+}
+
+function formatClock(totalSeconds) {
+  var s = Math.max(0, Math.floor(totalSeconds));
+  var h = Math.floor(s / 3600);
+  var m = Math.floor((s % 3600) / 60);
+  var sec = s % 60;
+  var mm = (h > 0 && m < 10 ? "0" : "") + m;
+  var ss = (sec < 10 ? "0" : "") + sec;
+  return h > 0 ? h + ":" + mm + ":" + ss : mm + ":" + ss;
+}
+
+/* ---------- Answer checking ---------- */
+function normalizeText(text) {
+  return String(text || "")
+    .toLowerCase()
+    .normalize("NFD").replace(/[̀-ͯ]/g, "")
+    .replace(/&/g, " and ")
+    .replace(/[^a-z0-9\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/^(the|a|an)\s+/, "");
+}
+
+function levenshtein(a, b) {
+  if (a === b) return 0;
+  if (!a.length) return b.length;
+  if (!b.length) return a.length;
+  var prev = [], cur = [], i, j;
+  for (j = 0; j <= b.length; j++) prev[j] = j;
+  for (i = 1; i <= a.length; i++) {
+    cur[0] = i;
+    for (j = 1; j <= b.length; j++) {
+      var cost = a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1;
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
+    }
+    var swap = prev; prev = cur; cur = swap;
+  }
+  return prev[b.length];
+}
+
+/** Equal after normalization, or a small spelling slip on a long-enough word. */
+function isNearMatch(input, target) {
+  if (input === target) return true;
+  if (/\d/.test(target)) return false;
+  if (target.length < 6) return false;
+  var allowed = target.length >= 12 ? 2 : 1;
+  return Math.abs(input.length - target.length) <= allowed && levenshtein(input, target) <= allowed;
+}
+
+/** Does a normalized student entry satisfy an answer spec ({accept:[], keys:[]})? */
+function entryMatchesSpec(normalizedEntry, spec) {
+  if (!normalizedEntry) return false;
+  var accept = spec.accept || [];
+  var keys = spec.keys || [];
+  var i;
+  for (i = 0; i < accept.length; i++) {
+    if (isNearMatch(normalizedEntry, normalizeText(accept[i]))) return true;
+  }
+  for (i = 0; i < keys.length; i++) {
+    if (normalizedEntry.indexOf(normalizeText(keys[i])) !== -1) return true;
+  }
+  return false;
+}
+
+function isAnswered(question, answer) {
+  switch (question.type) {
+    case "mcq": return typeof answer === "number";
+    case "tf": return typeof answer === "boolean";
+    case "id": return typeof answer === "string" && answer.trim() !== "";
+    case "enum": return Array.isArray(answer) && answer.some(function (x) { return String(x || "").trim() !== ""; });
+    default: return false;
+  }
+}
+
+/**
+ * Score one question. Returns { status, points, fieldMatches? }.
+ * status: "correct" | "incorrect" | "partial" | "unanswered"
+ */
+function scoreQuestion(question, answer) {
+  if (!isAnswered(question, answer)) return { status: "unanswered", points: 0 };
+
+  if (question.type === "mcq") {
+    var okMcq = answer === question.answer;
+    return { status: okMcq ? "correct" : "incorrect", points: okMcq ? 1 : 0 };
+  }
+  if (question.type === "tf") {
+    var okTf = answer === question.answer;
+    return { status: okTf ? "correct" : "incorrect", points: okTf ? 1 : 0 };
+  }
+  if (question.type === "id") {
+    var okId = entryMatchesSpec(normalizeText(answer), question);
+    return { status: okId ? "correct" : "incorrect", points: okId ? 1 : 0 };
+  }
+
+  /* Enumeration: one-to-one matching of entries to answer items, so no item is credited twice. */
+  var entries = answer.map(normalizeText);
+  var items = question.items;
+  var itemOwner = items.map(function () { return -1; });
+  var fieldItem = entries.map(function () { return -1; });
+
+  function assign(fieldIndex, seen) {
+    for (var j = 0; j < items.length; j++) {
+      if (seen[j] || !entryMatchesSpec(entries[fieldIndex], items[j])) continue;
+      seen[j] = true;
+      if (itemOwner[j] === -1 || assign(itemOwner[j], seen)) {
+        itemOwner[j] = fieldIndex;
+        fieldItem[fieldIndex] = j;
+        return true;
+      }
+    }
+    return false;
+  }
+  entries.forEach(function (entry, f) {
+    if (entry) assign(f, items.map(function () { return false; }));
+  });
+
+  var matched = itemOwner.filter(function (owner) { return owner !== -1; }).length;
+  var credited = Math.min(matched, question.required);
+  var points = credited / question.required;
+  var status = credited >= question.required ? "correct" : (credited === 0 ? "incorrect" : "partial");
+  return { status: status, points: points, fieldMatches: fieldItem, matchedCount: credited };
+}
+
+/* ---------- Application state ---------- */
+var state = null;          // exam state (persisted)
+var view = "home";         // home | instructions | exam | results | flash
+var timerHandle = null;
+var modalOpen = false;
+var activeFilter = "all";
+var flash = { order: [], index: 0, flipped: false };
+var pendingSettings = { timerOn: false, minutes: 60, shuffle: true };
+
+var appEl = document.getElementById("app");
+var modalRoot = document.getElementById("modalRoot");
+var toastEl = document.getElementById("toast");
+
+/* ---------- Persistence ---------- */
+function saveState() {
+  try {
+    if (state) window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) { /* storage unavailable: the exam still works in memory */ }
+}
+
+function clearSavedState() {
+  try { window.localStorage.removeItem(STORAGE_KEY); } catch (e) { /* ignore */ }
+}
+
+function validateState(candidate) {
+  if (!candidate || candidate.version !== 1 || !Array.isArray(candidate.order)) return false;
+  if (candidate.order.length !== TOTAL_QUESTIONS) return false;
+  var seen = {};
+  for (var i = 0; i < candidate.order.length; i++) {
+    var id = candidate.order[i];
+    if (!QUESTION_BY_ID[id] || seen[id]) return false;
+    seen[id] = true;
+  }
+  if (!candidate.answers || typeof candidate.answers !== "object") return false;
+  if (!candidate.optionOrder || typeof candidate.optionOrder !== "object") return false;
+  var mcqOk = QUESTIONS.every(function (q) {
+    if (q.type !== "mcq") return true;
+    var perm = candidate.optionOrder[q.id];
+    return Array.isArray(perm) && perm.length === q.options.length &&
+      perm.slice().sort().join(",") === q.options.map(function (_, k) { return k; }).join(",");
+  });
+  return mcqOk;
+}
+
+function loadState() {
+  try {
+    var raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
+    var parsed = JSON.parse(raw);
+    return validateState(parsed) ? parsed : null;
+  } catch (e) { return null; }
+}
+
+/* ---------- Exam construction ---------- */
+function createExamState(settings) {
+  var order = [];
+  var optionOrder = {};
+  SECTIONS.forEach(function (section) {
+    var ids = QUESTIONS.filter(function (q) { return q.type === section.key; }).map(function (q) { return q.id; });
+    order = order.concat(settings.shuffle ? shuffled(ids) : ids);
+  });
+  QUESTIONS.forEach(function (q) {
+    if (q.type !== "mcq") return;
+    var identity = q.options.map(function (_, i) { return i; });
+    optionOrder[q.id] = settings.shuffle ? shuffled(identity) : identity;
+  });
+  var now = Date.now();
+  return {
+    version: 1,
+    order: order,
+    optionOrder: optionOrder,
+    answers: {},
+    current: 0,
+    startedAt: now,
+    endAt: settings.timerOn ? now + settings.minutes * 60000 : null,
+    timerMinutes: settings.timerOn ? settings.minutes : null,
+    submitted: false,
+    submittedAt: null,
+    timedOut: false
+  };
+}
+
+function currentQuestion() { return QUESTION_BY_ID[state.order[state.current]]; }
+
+function answeredCount() {
+  return state.order.filter(function (id) { return isAnswered(QUESTION_BY_ID[id], state.answers[id]); }).length;
+}
+
+function sectionPosition(index) {
+  var q = QUESTION_BY_ID[state.order[index]];
+  var itemNumber = 0;
+  for (var i = 0; i <= index; i++) {
+    if (QUESTION_BY_ID[state.order[i]].type === q.type) itemNumber++;
+  }
+  return { section: SECTION_BY_KEY[q.type], itemNumber: itemNumber };
+}
+
+/* ---------- Toast & modal ---------- */
+var toastTimer = null;
+function showToast(message) {
+  toastEl.textContent = message;
+  toastEl.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { toastEl.hidden = true; }, 3500);
+}
+
+function closeModal() {
+  modalRoot.innerHTML = "";
+  modalOpen = false;
+}
+
+/** actions: [{ label, kind, onClick }] */
+function showModal(title, bodyHtml, actions) {
+  modalOpen = true;
+  modalRoot.innerHTML =
+    '<div class="overlay" role="presentation">' +
+    '<div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">' +
+    '<h2 id="modalTitle">' + esc(title) + '</h2><div class="body">' + bodyHtml + '</div>' +
+    '<div class="actions">' +
+    actions.map(function (a, i) {
+      return '<button type="button" class="btn ' + (a.kind || "") + '" data-modal-action="' + i + '">' + esc(a.label) + '</button>';
+    }).join("") +
+    '</div></div></div>';
+  var buttons = modalRoot.querySelectorAll("[data-modal-action]");
+  buttons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var action = actions[Number(btn.getAttribute("data-modal-action"))];
+      closeModal();
+      if (action.onClick) action.onClick();
+    });
+  });
+  var primary = modalRoot.querySelector(".btn.primary, .btn.danger") || buttons[buttons.length - 1];
+  if (primary) primary.focus();
+}
+
+/* ---------- Timer ---------- */
+function stopTimer() {
+  if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+}
+
+function secondsLeft() {
+  return state && state.endAt ? Math.ceil((state.endAt - Date.now()) / 1000) : null;
+}
+
+function tickTimer() {
+  if (!state || state.submitted || !state.endAt) { stopTimer(); return; }
+  var left = secondsLeft();
+  var el = document.getElementById("timer");
+  if (el) {
+    el.textContent = "⏱ " + formatClock(left);
+    el.classList.toggle("low", left <= 300);
+  }
+  if (left <= 0) {
+    stopTimer();
+    submitExam(true);
+  }
+}
+
+function startTimer() {
+  stopTimer();
+  if (state && !state.submitted && state.endAt) {
+    tickTimer();
+    if (state && !state.submitted) timerHandle = setInterval(tickTimer, 1000);
+  }
+}
+
+/* ---------- Navigation between views ---------- */
+function go(nextView) {
+  closeModal();
+  view = nextView;
+  window.scrollTo(0, 0);
+  render();
+}
+
+function render() {
+  stopTimer();
+  switch (view) {
+    case "home": renderHome(); break;
+    case "instructions": renderInstructions(); break;
+    case "exam": renderExamShell(); renderQuestion(); startTimer(); break;
+    case "results": renderResults(); break;
+    case "flash": renderFlashcards(); break;
+    default: renderHome();
+  }
+}
+
+/* ---------- Home ---------- */
+function structureTable() {
+  return '<table class="structure"><thead><tr><th>Part</th><th>Question type</th><th class="num">Items</th></tr></thead><tbody>' +
+    SECTIONS.map(function (s) {
+      return '<tr><td>' + s.roman + '</td><td>' + esc(s.title) + '</td><td class="num">' + s.count + '</td></tr>';
+    }).join("") +
+    '<tr class="total"><td></td><td>Total</td><td class="num">' + TOTAL_QUESTIONS + '</td></tr></tbody></table>';
+}
+
+function renderHome() {
+  var unfinished = state && !state.submitted;
+  var finished = state && state.submitted;
+  var resumeNote = "";
+  if (unfinished) {
+    var left = secondsLeft();
+    resumeNote = '<div class="notice info">You have an unfinished examination: ' + answeredCount() + ' of ' + TOTAL_QUESTIONS +
+      ' answered' + (left !== null ? ', ' + formatClock(left) + ' left on the timer (the timer keeps running while you are away)' : '') + '.</div>';
+  }
+  appEl.innerHTML =
+    '<section class="hero"><div class="container">' +
+    '<h1>' + esc(EXAM_TITLE) + '</h1>' +
+    '<p>' + esc(EXAM_SUBJECT) + '. Practice with a 50-item randomized examination or study with flashcards. Everything runs in your browser, with no login.</p>' +
+    '<div class="chips"><span class="chip">50 items</span><span class="chip">4 parts</span><span class="chip">50 points</span><span class="chip">Auto-scoring</span></div>' +
+    '</div></section>' +
+    '<div class="container"><div class="home-grid">' +
+    '<div class="card mode-card"><span class="chip" style="align-self:flex-start">Examination mode</span><h2>50-Item Examination</h2>' +
+    '<p>Answer one question at a time, change answers freely, then submit for a full results dashboard with explanations.</p>' +
+    resumeNote +
+    '<div class="actions">' +
+    (unfinished ? '<button class="btn primary large" data-action="resume">Resume Examination</button>' : '') +
+    '<button class="btn ' + (unfinished ? '' : 'primary ') + 'large" data-action="to-instructions">' + (unfinished ? 'Start New Examination' : 'Start Examination') + '</button>' +
+    (finished ? '<button class="btn large" data-action="view-results">View Last Results</button>' : '') +
+    '</div></div>' +
+    '<div class="card mode-card"><span class="chip" style="align-self:flex-start">Study mode</span><h2>Flashcards</h2>' +
+    '<p>' + FLASHCARDS.length + ' cards covering the key terms, elements, rules, and classifications. Tap a card to reveal its answer.</p>' +
+    '<div class="actions"><button class="btn primary large" data-action="open-flash">Open Flashcards</button></div></div>' +
+    '</div>' +
+    '<div class="card section-card" style="margin-top:0;margin-bottom:2rem"><h2>Examination structure</h2>' + structureTable() + '</div>' +
+    '</div>';
+}
+
+/* ---------- Instructions / start ---------- */
+function renderInstructions() {
+  var s = pendingSettings;
+  appEl.innerHTML =
+    '<div class="container page-section">' +
+    '<div class="page-head"><h1>Examination Instructions</h1><button class="btn ghost" data-action="home">← Back</button></div>' +
+    '<div class="card instructions-card">' +
+    '<h2>' + esc(EXAM_TITLE) + '</h2><p style="color:var(--muted)">' + esc(EXAM_SUBJECT) + '</p>' +
+    structureTable() +
+    '<h2 style="margin-top:1.5rem">Before you begin</h2><ul>' +
+    '<li>You will see <b>one question at a time</b>. Use <b>Previous</b> and <b>Next</b>, or click any number in the question panel.</li>' +
+    '<li>Your answers are <b>saved automatically</b> in this browser. If you refresh, you can resume where you left off.</li>' +
+    '<li>You may <b>change any answer</b> before you submit. Answers are not revealed until the examination is submitted.</li>' +
+    '<li><b>Multiple choice and true/false:</b> select one option. <b>Identification:</b> type your answer; capitalization and minor spelling slips are tolerated.</li>' +
+    '<li><b>Enumeration:</b> fill in one field per required answer. Each correct entry earns partial credit, up to 1 point per question. Order does not matter.</li>' +
+    '<li>Unanswered questions receive zero points. You will be warned before submitting if any remain.</li>' +
+    '<li><b>Keyboard:</b> ← / → move between questions; A–D or 1–4 choose an option; T / F answer true/false questions.</li>' +
+    '</ul>' +
+    '<div class="settings">' +
+    '<label class="row"><input type="checkbox" id="optShuffle" ' + (s.shuffle ? "checked" : "") + '> Shuffle questions and answer choices</label>' +
+    '<label class="row"><input type="checkbox" id="optTimer" ' + (s.timerOn ? "checked" : "") + '> Use a timer</label>' +
+    '<div class="minutes"><label for="optMinutes">Duration:</label><input type="number" id="optMinutes" min="1" max="300" step="1" value="' + s.minutes + '" ' + (s.timerOn ? "" : "disabled") + '> minutes</div>' +
+    '</div>' +
+    '<div style="display:flex;gap:.6rem;flex-wrap:wrap"><button class="btn primary large" data-action="begin">Begin Examination</button>' +
+    '<button class="btn large" data-action="home">Cancel</button></div>' +
+    '</div></div>';
+}
+
+function readSettingsFromForm() {
+  var shuffleEl = document.getElementById("optShuffle");
+  var timerEl = document.getElementById("optTimer");
+  var minutesEl = document.getElementById("optMinutes");
+  var minutes = parseInt(minutesEl.value, 10);
+  if (!isFinite(minutes) || minutes < 1) minutes = 1;
+  if (minutes > 300) minutes = 300;
+  pendingSettings = { shuffle: shuffleEl.checked, timerOn: timerEl.checked, minutes: minutes };
+  return pendingSettings;
+}
+
+function beginExam() {
+  var settings = readSettingsFromForm();
+  state = createExamState(settings);
+  saveState();
+  go("exam");
+}
+
+/* ---------- Exam shell & question rendering ---------- */
+function renderExamShell() {
+  appEl.innerHTML =
+    '<header class="exam-header"><div class="container">' +
+    '<div class="titles"><h1>' + esc(EXAM_TITLE) + '</h1><div class="subject">' + esc(EXAM_SUBJECT) + '</div></div>' +
+    '<div class="meta">' +
+    '<span class="pill">' + TOTAL_QUESTIONS + ' questions</span>' +
+    '<span class="pill" id="answeredPill">0 answered</span>' +
+    (state.endAt ? '<span class="pill timer" id="timer">⏱ --:--</span>' : '') +
+    '<button class="btn small" data-action="exit-exam" title="Your answers are saved">Save &amp; Exit</button>' +
+    '<button class="btn small" data-action="restart">Restart</button>' +
+    '<button class="btn small primary" data-action="submit">Submit Examination</button>' +
+    '</div></div></header>' +
+    '<div class="progress-wrap"><div class="container">' +
+    '<div class="progress-label"><span id="progressText"></span><span id="progressRight"></span></div>' +
+    '<div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="' + TOTAL_QUESTIONS + '" id="progressBar"><span id="progressFill"></span></div>' +
+    '</div></div>' +
+    '<div class="container"><div class="exam-layout">' +
+    '<section><div class="card q-card" id="qCard" tabindex="-1"></div>' +
+    '<div class="controls"><div class="group"><button class="btn" data-action="prev" id="prevBtn">← Previous</button>' +
+    '<button class="btn" data-action="next" id="nextBtn">Next →</button></div>' +
+    '<div class="group"><button class="btn primary" data-action="submit">Submit Examination</button></div></div></section>' +
+    '<aside class="card nav-panel" aria-label="Question navigation"><h3>Question navigator</h3><div id="navGrid"></div>' +
+    '<div class="legend"><span><i class="a"></i>Answered</span><span><i></i>Unanswered</span><span><i class="c"></i>Current</span></div></aside>' +
+    '</div></div>';
+}
+
+function renderNavigator() {
+  var html = "";
+  SECTIONS.forEach(function (section) {
+    var buttons = "";
+    state.order.forEach(function (id, index) {
+      var q = QUESTION_BY_ID[id];
+      if (q.type !== section.key) return;
+      var answered = isAnswered(q, state.answers[id]);
+      var classes = "qbtn" + (answered ? " answered" : "") + (index === state.current ? " current" : "");
+      buttons += '<button type="button" class="' + classes + '" data-action="goto" data-index="' + index + '" aria-label="Question ' +
+        (index + 1) + (answered ? ", answered" : ", unanswered") + (index === state.current ? ", current" : "") + '">' + (index + 1) + '</button>';
+    });
+    html += '<div class="nav-section"><h4>Part ' + section.roman + ' · ' + esc(section.title) + '</h4><div class="nav-grid">' + buttons + '</div></div>';
+  });
+  document.getElementById("navGrid").innerHTML = html;
+}
+
+function updateProgress() {
+  var answered = answeredCount();
+  var pct = Math.round((answered / TOTAL_QUESTIONS) * 100);
+  document.getElementById("progressText").innerHTML = 'Question <strong>' + (state.current + 1) + '</strong> of <strong>' + TOTAL_QUESTIONS + '</strong>';
+  document.getElementById("progressRight").textContent = answered + ' answered · ' + (TOTAL_QUESTIONS - answered) + ' unanswered';
+  document.getElementById("progressFill").style.width = pct + "%";
+  document.getElementById("progressBar").setAttribute("aria-valuenow", String(answered));
+  document.getElementById("answeredPill").textContent = answered + " answered";
+  renderNavigator();
+}
+
+function renderQuestion(focusCard) {
+  var q = currentQuestion();
+  var pos = sectionPosition(state.current);
+  var answer = state.answers[q.id];
+  var body = "";
+
+  if (q.type === "mcq") {
+    body = '<div class="options" role="radiogroup" aria-label="Answer choices">' +
+      state.optionOrder[q.id].map(function (originalIndex, position) {
+        var selected = answer === originalIndex;
+        return '<button type="button" class="option' + (selected ? " selected" : "") + '" role="radio" aria-checked="' + selected +
+          '" data-action="pick" data-value="' + originalIndex + '"><span class="letter">' + LETTERS[position] + '</span><span class="opt-text">' +
+          esc(q.options[originalIndex]) + '</span></button>';
+      }).join("") + '</div>';
+  } else if (q.type === "tf") {
+    body = '<div class="options tf-options" role="radiogroup" aria-label="True or false">' +
+      [true, false].map(function (value) {
+        var selected = answer === value;
+        return '<button type="button" class="option' + (selected ? " selected" : "") + '" role="radio" aria-checked="' + selected +
+          '" data-action="pick" data-value="' + value + '">' + (value ? "True" : "False") + '</button>';
+      }).join("") + '</div>';
+  } else if (q.type === "id") {
+    body = '<div class="field-list"><div class="field"><input type="text" id="idInput" data-field="id" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type your answer" aria-label="Your answer" value="' +
+      esc(typeof answer === "string" ? answer : "") + '"></div></div>' +
+      '<div class="hint">Capitalization and extra spaces are ignored.</div>';
+  } else {
+    var values = Array.isArray(answer) ? answer : [];
+    var fields = "";
+    for (var i = 0; i < q.required; i++) {
+      fields += '<div class="field"><span class="badge">' + (i + 1) + '</span><input type="text" data-field="enum" data-idx="' + i +
+        '" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Answer ' + (i + 1) + '" aria-label="Answer ' + (i + 1) +
+        ' of ' + q.required + '" value="' + esc(values[i] || "") + '"></div>';
+    }
+    body = '<div class="field-list">' + fields + '</div><div class="hint">Provide ' + q.required +
+      ' answers. Order does not matter, and each correct entry earns partial credit.</div>';
+  }
+
+  document.getElementById("qCard").innerHTML =
+    '<div class="q-meta"><span class="chip part">PART ' + pos.section.roman + ' · ' + esc(pos.section.title).toUpperCase() + '</span>' +
+    '<span class="num">Item ' + pos.itemNumber + ' of ' + pos.section.count + ' &nbsp;·&nbsp; Question ' + (state.current + 1) + ' of ' + TOTAL_QUESTIONS + '</span></div>' +
+    '<div class="q-directions">' + esc(pos.section.directions) + '</div>' +
+    '<h2 class="q-text">' + esc(q.q) + '</h2>' + body +
+    '<div class="q-footer"><span></span><button type="button" class="link-btn" data-action="clear-answer"' +
+    (isAnswered(q, answer) ? "" : " hidden") + ' id="clearBtn">Clear answer</button></div>';
+
+  document.getElementById("prevBtn").disabled = state.current === 0;
+  document.getElementById("nextBtn").disabled = state.current === TOTAL_QUESTIONS - 1;
+  updateProgress();
+  if (focusCard) document.getElementById("qCard").focus({ preventScroll: true });
+}
+
+function goToQuestion(index) {
+  if (index < 0 || index >= TOTAL_QUESTIONS) return;
+  state.current = index;
+  saveState();
+  renderQuestion(true);
+  var card = document.getElementById("qCard");
+  if (card && card.getBoundingClientRect().top < 0) card.scrollIntoView({ block: "start" });
+}
+
+function recordAnswer(question, value) {
+  if (value === null) delete state.answers[question.id];
+  else state.answers[question.id] = value;
+  saveState();
+  var clearBtn = document.getElementById("clearBtn");
+  if (clearBtn) clearBtn.hidden = !isAnswered(question, state.answers[question.id]);
+  updateProgress();
+}
+
+function pickOption(rawValue) {
+  var q = currentQuestion();
+  var value = q.type === "tf" ? rawValue === "true" : Number(rawValue);
+  recordAnswer(q, value);
+  document.querySelectorAll("#qCard .option").forEach(function (btn) {
+    var selected = btn.getAttribute("data-value") === String(value);
+    btn.classList.toggle("selected", selected);
+    btn.setAttribute("aria-checked", String(selected));
+  });
+}
+
+function clearCurrentAnswer() {
+  var q = currentQuestion();
+  recordAnswer(q, null);
+  renderQuestion();
+}
+
+/* ---------- Submission ---------- */
+function requestSubmit() {
+  var unansweredNumbers = [];
+  state.order.forEach(function (id, index) {
+    if (!isAnswered(QUESTION_BY_ID[id], state.answers[id])) unansweredNumbers.push(index + 1);
+  });
+  var answered = TOTAL_QUESTIONS - unansweredNumbers.length;
+  var body = '<p>You have answered <b>' + answered + ' of ' + TOTAL_QUESTIONS + '</b> questions. Once submitted, you cannot change your answers.</p>';
+  var actions = [{ label: "Keep Working", kind: "" }];
+  if (unansweredNumbers.length) {
+    body += '<div class="notice danger"><b>Warning:</b> ' + unansweredNumbers.length + ' unanswered question' +
+      (unansweredNumbers.length === 1 ? "" : "s") + ' will receive zero points.' +
+      '<div class="unanswered-list">' + unansweredNumbers.map(function (n) { return '<span>#' + n + '</span>'; }).join("") + '</div></div>';
+    actions.push({
+      label: "Go to First Unanswered", kind: "",
+      onClick: function () { goToQuestion(unansweredNumbers[0] - 1); }
+    });
+  }
+  actions.push({ label: "Submit Examination", kind: "primary", onClick: function () { submitExam(false); } });
+  showModal("Submit examination?", body, actions);
+}
+
+function submitExam(timedOut) {
+  if (!state || state.submitted) return;
+  stopTimer();
+  state.submitted = true;
+  state.submittedAt = Date.now();
+  state.timedOut = !!timedOut;
+  saveState();
+  activeFilter = "all";
+  if (timedOut) showToast("Time is up. Your examination was submitted automatically.");
+  go("results");
+}
+
+/* ---------- Results ---------- */
+function describeMcqAnswer(question, originalIndex) {
+  var position = state.optionOrder[question.id].indexOf(originalIndex);
+  return LETTERS[position] + ". " + question.options[originalIndex];
+}
+
+function computeResults() {
+  var items = state.order.map(function (id, index) {
+    var q = QUESTION_BY_ID[id];
+    var answer = state.answers[id];
+    return { number: index + 1, q: q, answer: answer, result: scoreQuestion(q, answer), section: sectionPosition(index) };
+  });
+  var categories = SECTIONS.map(function (section) {
+    var own = items.filter(function (it) { return it.q.type === section.key; });
+    var points = own.reduce(function (sum, it) { return sum + it.result.points; }, 0);
+    return {
+      section: section,
+      points: Math.round(points * 100) / 100,
+      max: section.count,
+      percent: (points / section.count) * 100,
+      correct: own.filter(function (it) { return it.result.status === "correct"; }).length,
+      partial: own.filter(function (it) { return it.result.status === "partial"; }).length,
+      incorrect: own.filter(function (it) { return it.result.status === "incorrect"; }).length,
+      unanswered: own.filter(function (it) { return it.result.status === "unanswered"; }).length
+    };
+  });
+  var total = Math.round(items.reduce(function (sum, it) { return sum + it.result.points; }, 0) * 100) / 100;
+  function countStatus(status) { return items.filter(function (it) { return it.result.status === status; }).length; }
+  return {
+    items: items, categories: categories, total: total,
+    percent: (total / TOTAL_QUESTIONS) * 100,
+    correct: countStatus("correct"), partial: countStatus("partial"),
+    incorrect: countStatus("incorrect"), unanswered: countStatus("unanswered")
+  };
+}
+
+var STUDY_TIPS = {
+  mcq: "For multiple choice, practice applying rules to short scenarios: identify the contract’s element or defect first, then pick the classification (void, voidable, unenforceable, or rescissible).",
+  id: "For identification, memorize precise terms and Latin phrases (for example, stipulation pour autrui, accion pauliana, res inter alios acta). Use the flashcards to drill definition-to-term recall.",
+  enum: "For enumeration, learn the reviewer’s mnemonics (N-P-C, C-O-C, M-V-I-UI-F, O-A-R-C-M) and rehearse each list aloud without looking.",
+  tf: "For true or false, watch the key qualifiers (“enforceable,” “void,” “cannot,” “principal remedy”). A single swapped word usually makes the statement false."
+};
+
+function renderResults() {
+  var r = computeResults();
+  var statusLabel = state.timedOut ? "Time expired: submitted automatically"
+    : (r.unanswered ? "Completed with " + r.unanswered + " unanswered" : "Completed");
+  var pct = Math.round(r.percent * 10) / 10;
+  var submittedWhen = state.submittedAt ? new Date(state.submittedAt).toLocaleString() : "";
+
+  /* Category bars */
+  var categoryHtml = r.categories.map(function (c) {
+    return '<div class="cat-row"><div><b>Part ' + c.section.roman + '</b> · ' + esc(c.section.title) + '</div>' +
+      '<div class="bar" role="img" aria-label="' + Math.round(c.percent) + ' percent"><span style="width:' + c.percent.toFixed(1) + '%"></span></div>' +
+      '<div class="score">' + formatPoints(c.points) + ' / ' + c.max + '</div></div>';
+  }).join("");
+
+  /* Analysis */
+  var maxPct = Math.max.apply(null, r.categories.map(function (c) { return c.percent; }));
+  var minPct = Math.min.apply(null, r.categories.map(function (c) { return c.percent; }));
+  var strongest = r.categories.filter(function (c) { return Math.abs(c.percent - maxPct) < 0.001; });
+  var weakest = r.categories.filter(function (c) { return Math.abs(c.percent - minPct) < 0.001; });
+  var allSame = strongest.length === r.categories.length;
+  function names(list) { return list.map(function (c) { return c.section.title + " (" + Math.round(c.percent) + "%)"; }).join(", "); }
+
+  var topicCounts = {};
+  r.items.forEach(function (it) {
+    if (it.result.status !== "correct") topicCounts[it.q.topic] = (topicCounts[it.q.topic] || 0) + 1;
+  });
+  var weakTopics = Object.keys(topicCounts).sort(function (a, b) { return topicCounts[b] - topicCounts[a] || a.localeCompare(b); });
+
+  var suggestions = [];
+  if (r.total === TOTAL_QUESTIONS) {
+    suggestions.push("Perfect score. Retake the examination with a new shuffle to confirm your mastery, and try the timer for extra pressure.");
+  } else {
+    if (!allSame) suggestions.push(STUDY_TIPS[weakest[0].section.key]);
+    if (r.unanswered > 0) suggestions.push("You left " + r.unanswered + " question" + (r.unanswered === 1 ? "" : "s") + " blank. A reasoned attempt is always better than no answer, so pace yourself or enable the timer to practice.");
+    if (weakTopics.length) suggestions.push("Re-read the reviewer sections on: " + weakTopics.slice(0, 3).join("; ") + ".");
+    suggestions.push("Use Flashcard Study Mode to drill the terms you missed, then retake the examination.");
+  }
+
+  var analysisHtml =
+    '<div class="analysis-grid">' +
+    '<div class="box"><h3>Strongest category</h3><p>' + (allSame ? "All categories are equal (" + Math.round(maxPct) + "%)." : esc(names(strongest))) + '</p></div>' +
+    '<div class="box"><h3>Weakest category</h3><p>' + (allSame ? "No single weak category." : esc(names(weakest))) + '</p></div>' +
+    '<div class="box"><h3>Concepts to study</h3>' + (weakTopics.length
+      ? '<ul>' + weakTopics.map(function (t) { return '<li>' + esc(t) + (topicCounts[t] > 1 ? ' (' + topicCounts[t] + ' items)' : '') + '</li>'; }).join("") + '</ul>'
+      : '<p>None. Every question was answered correctly.</p>') + '</div>' +
+    '<div class="box"><h3>Suggestions</h3><ul>' + suggestions.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join("") + '</ul></div>' +
+    '</div>';
+
+  /* Review */
+  var filters = [["all", "All (" + TOTAL_QUESTIONS + ")"], ["correct", "Correct (" + r.correct + ")"], ["partial", "Partial (" + r.partial + ")"],
+    ["incorrect", "Incorrect (" + r.incorrect + ")"], ["unanswered", "Unanswered (" + r.unanswered + ")"]];
+  var filterHtml = filters.map(function (f) {
+    return '<button type="button" class="btn small' + (activeFilter === f[0] ? " active" : "") + '" data-action="filter" data-filter="' + f[0] + '">' + f[1] + '</button>';
+  }).join("");
+
+  var reviewHtml = r.items.map(function (it) { return reviewItemHtml(it); }).join("");
+
+  appEl.innerHTML =
+    '<div class="container page-section">' +
+    '<div class="print-title"><h1>' + esc(EXAM_TITLE) + ' — Results</h1><div>' + esc(EXAM_SUBJECT) + ' · ' + esc(submittedWhen) + '</div></div>' +
+    '<div class="page-head no-print"><h1>Results Dashboard</h1><div class="results-actions" style="margin:0">' +
+    '<button class="btn" data-action="print">🖨 Print Results</button>' +
+    '<button class="btn primary" data-action="retake">Retake Examination</button>' +
+    '<button class="btn ghost" data-action="home">Home</button></div></div>' +
+    '<div class="card results-top">' +
+    '<div class="ring" style="--p:' + pct + '"><div><div><div class="pct">' + pct + '%</div><div class="pct-label">Score</div></div></div></div>' +
+    '<div><div class="score-big">' + formatPoints(r.total) + ' <small>/ ' + TOTAL_QUESTIONS + ' points</small></div>' +
+    '<div class="status-line"><span class="chip">' + esc(statusLabel) + '</span> <span style="color:var(--muted);font-size:.85rem">' + esc(submittedWhen) + '</span></div>' +
+    '<div class="stat-grid">' +
+    '<div class="stat ok"><b>' + r.correct + '</b><span>Correct</span></div>' +
+    '<div class="stat part"><b>' + r.partial + '</b><span>Partially correct</span></div>' +
+    '<div class="stat bad"><b>' + r.incorrect + '</b><span>Incorrect</span></div>' +
+    '<div class="stat"><b>' + r.unanswered + '</b><span>Unanswered</span></div>' +
+    '</div></div></div>' +
+    '<div class="card section-card"><h2>Category performance</h2>' + categoryHtml + '</div>' +
+    '<div class="card section-card"><h2>Performance analysis</h2>' + analysisHtml + '</div>' +
+    '<div class="card section-card"><h2>Answer review</h2><div class="filters no-print">' + filterHtml + '</div><div id="reviewList">' + reviewHtml + '</div></div>' +
+    '</div>';
+  applyReviewFilter();
+}
+
+function resultClass(status) {
+  return { correct: "ok", incorrect: "bad", partial: "part", unanswered: "none" }[status];
+}
+
+function resultLabel(item) {
+  var s = item.result.status;
+  if (s === "correct") return "Correct";
+  if (s === "incorrect") return "Incorrect";
+  if (s === "unanswered") return "Unanswered · 0 pts";
+  return "Partially correct · " + formatPoints(item.result.points) + " pt";
+}
+
+function reviewItemHtml(item) {
+  var q = item.q;
+  var cls = resultClass(item.result.status);
+  var yourAnswer = "", correctAnswer = "", extra = "";
+  var NO_ANSWER = '<i>No answer</i>';
+
+  if (q.type === "mcq") {
+    yourAnswer = typeof item.answer === "number" ? esc(describeMcqAnswer(q, item.answer)) : NO_ANSWER;
+    correctAnswer = esc(describeMcqAnswer(q, q.answer));
+  } else if (q.type === "tf") {
+    yourAnswer = typeof item.answer === "boolean" ? (item.answer ? "True" : "False") : NO_ANSWER;
+    correctAnswer = q.answer ? "True" : "False";
+    if (!q.answer) extra = '<div class="correction"><b>Corrected statement:</b> ' + esc(q.correction) + '</div>';
+  } else if (q.type === "id") {
+    yourAnswer = isAnswered(q, item.answer) ? esc(item.answer.trim()) : NO_ANSWER;
+    correctAnswer = esc(q.display);
+  } else {
+    var entries = Array.isArray(item.answer) ? item.answer : [];
+    var lines = "";
+    entries.forEach(function (text, i) {
+      if (!String(text || "").trim()) return;
+      var matched = item.result.fieldMatches && item.result.fieldMatches[i] !== -1;
+      lines += '<li><span class="' + (matched ? "tick" : "cross") + '">' + (matched ? "✓" : "✗") + '</span> ' + esc(String(text).trim()) + '</li>';
+    });
+    yourAnswer = lines ? '<ul class="entry-list">' + lines + '</ul>' : NO_ANSWER;
+    var key = q.items.map(function (it) { return '<li>' + esc(it.label) + '</li>'; }).join("");
+    correctAnswer = (q.items.length > q.required ? '<i>(any ' + q.required + ' of the following)</i>' : "") + '<ul class="entry-list">' + key + '</ul>';
+  }
+
+  return '<div class="review-item ' + cls + '" data-status="' + item.result.status + '">' +
+    '<div class="review-head"><span class="where">#' + item.number + ' · Part ' + item.section.section.roman + ' ' + esc(item.section.section.title) +
+    ' · Item ' + item.section.itemNumber + '</span><span class="badge-result ' + cls + '">' + resultLabel(item) + '</span></div>' +
+    '<div class="review-q">' + esc(q.q) + '</div>' +
+    '<div class="review-line"><span class="lbl">Your answer</span>' + yourAnswer + '</div>' +
+    '<div class="review-line"><span class="lbl">Correct answer</span>' + correctAnswer + '</div>' +
+    extra +
+    '<div class="explain"><b>Explanation:</b> ' + esc(q.explanation) + '</div></div>';
+}
+
+function applyReviewFilter() {
+  var any = false;
+  document.querySelectorAll("#reviewList .review-item").forEach(function (el) {
+    var show = activeFilter === "all" || el.getAttribute("data-status") === activeFilter;
+    el.hidden = !show;
+    if (show) any = true;
+  });
+  var list = document.getElementById("reviewList");
+  var empty = document.getElementById("reviewEmpty");
+  if (!any && list && !empty) {
+    list.insertAdjacentHTML("beforeend", '<p id="reviewEmpty" class="hint">No questions in this category.</p>');
+  } else if (any && empty) {
+    empty.remove();
+  }
+  document.querySelectorAll(".filters .btn").forEach(function (btn) {
+    btn.classList.toggle("active", btn.getAttribute("data-filter") === activeFilter);
+  });
+}
+
+/* ---------- Flashcards ---------- */
+function resetFlashOrder(randomize) {
+  var indices = FLASHCARDS.map(function (_, i) { return i; });
+  flash.order = randomize ? shuffled(indices) : indices;
+  flash.index = 0;
+  flash.flipped = false;
+}
+
+function renderFlashcards() {
+  if (flash.order.length !== FLASHCARDS.length) resetFlashOrder(false);
+  appEl.innerHTML =
+    '<div class="container page-section"><div class="flash-wrap">' +
+    '<div class="page-head"><h1>Flashcard Study Mode</h1><button class="btn ghost" data-action="home">← Back to Home</button></div>' +
+    '<div class="flash-progress"><div class="progress-label"><span id="flashCount"></span><span>Tap the card to reveal the answer</span></div>' +
+    '<div class="progress"><span id="flashFill"></span></div></div>' +
+    '<div class="flashcard" id="flashCard" role="button" tabindex="0" aria-live="polite" data-action="flip"></div>' +
+    '<div class="flash-controls"><div class="group"><button class="btn" data-action="flash-prev" id="flashPrev">← Previous</button>' +
+    '<button class="btn" data-action="flash-next" id="flashNext">Next →</button></div>' +
+    '<div class="group"><button class="btn" data-action="flash-shuffle">🔀 Shuffle</button><button class="btn ghost" data-action="flash-reset">Reset order</button></div></div>' +
+    '<p class="hint" style="text-align:center;margin-top:1rem">Keyboard: ← / → to move, Space or Enter to flip.</p>' +
+    '</div></div>';
+  paintFlashcard(false);
+}
+
+function paintFlashcard(animate) {
+  var card = FLASHCARDS[flash.order[flash.index]];
+  var el = document.getElementById("flashCard");
+  el.className = "flashcard" + (flash.flipped ? " back" : "") + (animate ? " anim" : "");
+  el.innerHTML = '<span class="side-label">' + (flash.flipped ? "Answer" : "Question / concept") + '</span>' +
+    '<div class="content">' + esc(flash.flipped ? card.back : card.front) + '</div>' +
+    '<span class="tap">' + (flash.flipped ? "Tap to see the question" : "Tap to reveal the answer") + '</span>';
+  document.getElementById("flashCount").innerHTML = 'Card <strong>' + (flash.index + 1) + '</strong> of <strong>' + FLASHCARDS.length + '</strong>';
+  document.getElementById("flashFill").style.width = ((flash.index + 1) / FLASHCARDS.length * 100) + "%";
+  document.getElementById("flashPrev").disabled = flash.index === 0;
+  document.getElementById("flashNext").disabled = flash.index === FLASHCARDS.length - 1;
+}
+
+function flashMove(delta) {
+  var next = flash.index + delta;
+  if (next < 0 || next >= FLASHCARDS.length) return;
+  flash.index = next;
+  flash.flipped = false;
+  paintFlashcard(false);
+  document.getElementById("flashCard").focus({ preventScroll: true });
+}
+
+function flashFlip() {
+  flash.flipped = !flash.flipped;
+  paintFlashcard(true);
+}
+
+/* ---------- Event handling ---------- */
+function confirmRestart() {
+  showModal("Restart examination?",
+    "<p>All of your current answers will be erased and a new randomized examination will be generated.</p>",
+    [{ label: "Cancel" }, { label: "Restart", kind: "danger", onClick: function () { state = null; clearSavedState(); go("instructions"); } }]);
+}
+
+function startNewFromHome() {
+  if (state && !state.submitted) {
+    showModal("Discard unfinished examination?",
+      "<p>You have an unfinished examination with " + answeredCount() + " answered question(s). Starting a new one will discard it.</p>",
+      [{ label: "Keep it" }, { label: "Discard and start new", kind: "danger", onClick: function () { go("instructions"); } }]);
+  } else {
+    go("instructions");
+  }
+}
+
+appEl.addEventListener("click", function (event) {
+  var target = event.target.closest("[data-action]");
+  if (!target || !appEl.contains(target)) return;
+  var action = target.getAttribute("data-action");
+  switch (action) {
+    case "to-instructions": startNewFromHome(); break;
+    case "begin": beginExam(); break;
+    case "resume": go("exam"); break;
+    case "view-results": go("results"); break;
+    case "home": go("home"); break;
+    case "open-flash": go("flash"); break;
+    case "prev": goToQuestion(state.current - 1); break;
+    case "next": goToQuestion(state.current + 1); break;
+    case "goto": goToQuestion(Number(target.getAttribute("data-index"))); break;
+    case "pick": pickOption(target.getAttribute("data-value")); break;
+    case "clear-answer": clearCurrentAnswer(); break;
+    case "submit": requestSubmit(); break;
+    case "restart": confirmRestart(); break;
+    case "exit-exam": saveState(); go("home"); break;
+    case "retake":
+      showModal("Retake examination?", "<p>A new randomized examination will start. Your current results will be replaced.</p>",
+        [{ label: "Cancel" }, { label: "Retake", kind: "primary", onClick: function () { state = null; clearSavedState(); go("instructions"); } }]);
+      break;
+    case "print": window.print(); break;
+    case "filter": activeFilter = target.getAttribute("data-filter"); applyReviewFilter(); break;
+    case "flip": flashFlip(); break;
+    case "flash-prev": flashMove(-1); break;
+    case "flash-next": flashMove(1); break;
+    case "flash-shuffle": resetFlashOrder(true); paintFlashcard(true); document.getElementById("flashCard").focus({ preventScroll: true }); showToast("Flashcards shuffled"); break;
+    case "flash-reset": resetFlashOrder(false); paintFlashcard(false); document.getElementById("flashCard").focus({ preventScroll: true }); break;
+    default: break;
+  }
+});
+
+appEl.addEventListener("input", function (event) {
+  var target = event.target;
+  if (view === "instructions" && target.id === "optTimer") {
+    document.getElementById("optMinutes").disabled = !target.checked;
+    return;
+  }
+  if (view !== "exam" || !state || state.submitted) return;
+  var kind = target.getAttribute && target.getAttribute("data-field");
+  if (!kind) return;
+  var q = currentQuestion();
+  if (kind === "id") {
+    recordAnswer(q, target.value);
+  } else if (kind === "enum") {
+    var existing = Array.isArray(state.answers[q.id]) ? state.answers[q.id].slice() : [];
+    while (existing.length < q.required) existing.push("");
+    existing[Number(target.getAttribute("data-idx"))] = target.value;
+    recordAnswer(q, existing);
+  }
+});
+
+appEl.addEventListener("change", function (event) {
+  if (view === "instructions" && (event.target.id === "optTimer" || event.target.id === "optShuffle" || event.target.id === "optMinutes")) {
+    readSettingsFromForm();
+  }
+});
+
+document.addEventListener("keydown", function (event) {
+  if (modalOpen) {
+    if (event.key === "Escape") closeModal();
+    return;
+  }
+  if (event.ctrlKey || event.metaKey || event.altKey) return;
+  var target = event.target;
+  var typing = target && target.tagName === "INPUT" && (target.type === "text" || target.type === "number");
+
+  if (view === "exam" && state && !state.submitted) {
+    if (typing) {
+      if (event.key === "Enter" && target.getAttribute("data-field")) {
+        event.preventDefault();
+        var inputs = Array.prototype.slice.call(document.querySelectorAll("#qCard input[type=text]"));
+        var at = inputs.indexOf(target);
+        if (at >= 0 && at < inputs.length - 1) inputs[at + 1].focus();
+        else goToQuestion(state.current + 1);
+      }
+      return;
+    }
+    var q = currentQuestion();
+    var key = event.key.toLowerCase();
+    if (event.key === "ArrowRight") { event.preventDefault(); goToQuestion(state.current + 1); }
+    else if (event.key === "ArrowLeft") { event.preventDefault(); goToQuestion(state.current - 1); }
+    else if (q.type === "mcq" && /^[a-d1-4]$/.test(key)) {
+      var position = /\d/.test(key) ? Number(key) - 1 : key.charCodeAt(0) - 97;
+      var originalIndex = state.optionOrder[q.id][position];
+      if (originalIndex !== undefined) pickOption(String(originalIndex));
+    } else if (q.type === "tf" && (key === "t" || key === "f")) {
+      pickOption(key === "t" ? "true" : "false");
+    }
+  } else if (view === "flash") {
+    if (event.key === "ArrowRight") { event.preventDefault(); flashMove(1); }
+    else if (event.key === "ArrowLeft") { event.preventDefault(); flashMove(-1); }
+    else if ((event.key === " " || event.key === "Enter") && target.tagName !== "BUTTON") { event.preventDefault(); flashFlip(); }
+  }
+});
+
+window.addEventListener("beforeunload", function (event) {
+  if (view === "exam" && state && !state.submitted) {
+    saveState();
+    event.preventDefault();
+    event.returnValue = "";
+  }
+});
+
+/* ---------- Data integrity self-check (logs problems to the console) ---------- */
+function selfCheck() {
+  var problems = [];
+  var counts = { mcq: 0, id: 0, enum: 0, tf: 0 };
+  var ids = {};
+  QUESTIONS.forEach(function (q) {
+    if (ids[q.id]) problems.push("Duplicate id " + q.id);
+    ids[q.id] = true;
+    counts[q.type]++;
+    if (q.type === "mcq" && (q.options.length !== 4 || q.answer < 0 || q.answer > 3)) problems.push("Bad MCQ " + q.id);
+    if (q.type === "id" && !(q.accept && q.accept.length)) problems.push("ID without accepted answers " + q.id);
+    if (q.type === "enum" && (q.items.length < q.required)) problems.push("Enum items < required " + q.id);
+    if (q.type === "tf" && q.answer === false && !q.correction) problems.push("False statement without correction " + q.id);
+    if (!q.explanation) problems.push("Missing explanation " + q.id);
+  });
+  SECTIONS.forEach(function (s) { if (counts[s.key] !== s.count) problems.push("Section " + s.key + " has " + counts[s.key] + " items"); });
+  if (TOTAL_QUESTIONS !== 50) problems.push("Total is " + TOTAL_QUESTIONS);
+  if (problems.length) console.error("Reviewer data problems:", problems);
+  return problems;
+}
+
+/* ---------- Startup ---------- */
+function init() {
+  selfCheck();
+  state = loadState();
+  if (state && !state.submitted && state.endAt && Date.now() >= state.endAt) {
+    state.submitted = true;
+    state.timedOut = true;
+    state.submittedAt = state.endAt;
+    saveState();
+  }
+  render();
+  if (state && state.submitted && state.timedOut) showToast("Your timed examination ended while you were away. View it under “View Last Results.”");
+}
+
+init();
+
+})();
+</script>
+</body>
+</html>
