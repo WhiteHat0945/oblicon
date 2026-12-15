@@ -4,94 +4,980 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Law on Contracts — 75-Item Interactive Examination Reviewer</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-          },
-          colors: {
-            academic: {
-              50: '#eff6ff',
-              100: '#dbeafe',
-              200: '#bfdbfe',
-              300: '#93c5fd',
-              400: '#60a5fa',
-              500: '#3b82f6',
-              600: '#2563eb',
-              700: '#1d4ed8',
-              800: '#1e40af',
-              900: '#1e3a8a',
-            }
-          }
-        }
-      }
-    };
-  </script>
   <style>
-    body {
-      font-family: 'Inter', sans-serif;
-      background-color: #f8fafc;
-      color: #0f172a;
+    /* =========================================================================
+       100% SELF-CONTAINED ACADEMIC DESIGN SYSTEM (ZERO EXTERNAL DEPENDENCIES)
+       ========================================================================= */
+    :root {
+      --bg-page: #f4f7fb;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-muted: #f1f5f9;
+      --border-light: #e2e8f0;
+      --border-medium: #cbd5e1;
+      --text-main: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --primary-50: #eff6ff;
+      --primary-100: #dbeafe;
+      --primary-200: #bfdbfe;
+      --primary-300: #93c5fd;
+      --primary-600: #2563eb;
+      --primary-700: #1d4ed8;
+      --primary-800: #1e40af;
+      --primary-900: #1e3a8a;
+      --emerald-50: #ecfdf5;
+      --emerald-200: #a7f3d0;
+      --emerald-600: #059669;
+      --emerald-700: #047857;
+      --amber-50: #fffbeb;
+      --amber-200: #fde68a;
+      --amber-600: #d97706;
+      --amber-700: #b45309;
+      --amber-950: #451a03;
+      --rose-50: #fff1f2;
+      --rose-200: #fecdd3;
+      --rose-600: #e11d48;
+      --rose-700: #be123c;
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --shadow-xl: 0 20px 35px -10px rgba(15, 23, 42, 0.22);
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --radius-xl: 16px;
     }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     .fade-in {
       animation: fadeIn 0.22s ease-out forwards;
     }
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(6px);
+
+    /* Header */
+    .site-header {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-light);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary-700), var(--primary-600));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-text p {
+      margin: 0;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-shrink: 0;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-md);
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: var(--bg-muted);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-light);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.875rem;
+      border-radius: var(--radius-lg);
+      padding: 0.65rem 1.15rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-decoration: none;
+    }
+
+    .btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    .btn-primary {
+      background: var(--primary-600);
+      color: #fff;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-700);
+    }
+
+    .btn-emerald {
+      background: var(--emerald-600);
+      color: #fff;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .btn-emerald:hover {
+      background: var(--emerald-700);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text-secondary);
+      border-color: var(--border-medium);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-subtle);
+    }
+
+    .btn-soft {
+      background: var(--bg-muted);
+      color: var(--text-secondary);
+    }
+
+    .btn-soft:hover {
+      background: var(--border-light);
+    }
+
+    .btn-lg {
+      padding: 0.85rem 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    /* Main Container */
+    .main-container {
+      flex: 1;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .intro-wrapper {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .hero-banner {
+      background: linear-gradient(135deg, var(--primary-900) 0%, var(--primary-700) 55%, var(--primary-600) 100%);
+      color: #fff;
+      padding: 2rem;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      color: var(--primary-100);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-banner h2 {
+      margin: 0 0 0.5rem 0;
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-banner p {
+      margin: 0;
+      color: var(--primary-100);
+      font-size: 0.95rem;
+    }
+
+    .card-body {
+      padding: 1.75rem 2rem;
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin: 0 0 0.75rem 0;
+    }
+
+    .blueprint-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .blueprint-item {
+      padding: 0.95rem 1rem;
+      border-radius: var(--radius-lg);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .part-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-md);
+      background: var(--primary-100);
+      color: var(--primary-700);
+      font-weight: 800;
+      font-size: 0.78rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .blueprint-title {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--text-main);
+    }
+
+    .blueprint-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .settings-box {
+      background: var(--primary-50);
+      border: 1px solid var(--primary-200);
+      border-radius: var(--radius-lg);
+      padding: 1.15rem 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .settings-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .settings-list {
+      margin: 0.85rem 0 0 0;
+      padding: 0.85rem 0 0 1.15rem;
+      border-top: 1px solid var(--primary-200);
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .settings-list li {
+      margin-bottom: 0.35rem;
+    }
+
+    /* Toggle Switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: var(--border-medium);
+      transition: 0.2s;
+      border-radius: 999px;
+    }
+
+    .slider::before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: 0.2s;
+      border-radius: 50%;
+    }
+
+    .switch input:checked + .slider {
+      background-color: var(--primary-600);
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(20px);
+    }
+
+    /* Progress Bar Card */
+    .progress-card {
+      padding: 1rem 1.35rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .progress-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .part-pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--primary-700);
+      background: var(--primary-50);
+      border: 1px solid var(--primary-200);
+      padding: 0.2rem 0.65rem;
+      border-radius: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--bg-muted);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary-600);
+      border-radius: 999px;
+      transition: width 0.28s ease;
+    }
+
+    /* Active Exam Layout */
+    .exam-layout {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .question-body {
+      padding: 1.75rem 2rem;
+    }
+
+    .topic-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .topic-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary-600);
+    }
+
+    .question-text {
+      margin: 0 0 1.5rem 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+
+    /* Options & Inputs */
+    .options-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .mc-option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.9rem 1rem;
+      border-radius: var(--radius-lg);
+      border: 1.5px solid var(--border-light);
+      background: #fff;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .mc-option-btn:hover {
+      border-color: var(--primary-300);
+      background: var(--bg-subtle);
+    }
+
+    .mc-option-btn.selected {
+      border-color: var(--primary-600);
+      background: var(--primary-50);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--bg-muted);
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.78rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .mc-option-btn.selected .opt-letter {
+      background: var(--primary-600);
+      color: #fff;
+    }
+
+    .opt-label {
+      font-size: 0.93rem;
+      font-weight: 500;
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-lg);
+      border: 1.5px solid var(--border-medium);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .text-input:focus {
+      border-color: var(--primary-600);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .enum-row {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .enum-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--bg-muted);
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .tf-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.9rem;
+    }
+
+    .tf-option-btn {
+      padding: 1.1rem;
+      border-radius: var(--radius-lg);
+      border: 1.5px solid var(--border-light);
+      background: #fff;
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .tf-option-btn:hover {
+      border-color: var(--primary-300);
+      background: var(--bg-subtle);
+    }
+
+    .tf-option-btn.selected {
+      border-color: var(--primary-600);
+      background: var(--primary-50);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .tf-option-btn.selected .opt-letter {
+      background: var(--primary-600);
+      color: #fff;
+    }
+
+    /* Card Footer */
+    .card-footer {
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border-light);
+      padding: 1rem 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-left: auto;
+    }
+
+    /* Item Map Sidebar */
+    .map-sidebar {
+      padding: 1.25rem;
+    }
+
+    .map-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+    }
+
+    .map-legend {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      padding-bottom: 0.75rem;
+      margin-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    .question-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.42rem;
+      max-height: 410px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .grid-num-btn {
+      height: 34px;
+      border-radius: 7px;
+      border: 1px solid var(--border-medium);
+      background: var(--bg-muted);
+      color: var(--text-secondary);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.12s ease;
+    }
+
+    .grid-num-btn:hover {
+      background: var(--border-light);
+    }
+
+    .grid-num-btn.answered {
+      background: var(--primary-50);
+      color: var(--primary-800);
+      border-color: var(--primary-300);
+    }
+
+    .grid-num-btn.current {
+      background: var(--primary-600);
+      color: #fff;
+      border-color: var(--primary-600);
+      font-weight: 700;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-box {
+      background: #fff;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-light);
+      max-width: 440px;
+      width: 100%;
+      padding: 1.65rem;
+      box-shadow: var(--shadow-xl);
+    }
+
+    /* Results Dashboard */
+    .results-banner {
+      background: linear-gradient(135deg, #0f172a 0%, var(--primary-900) 55%, var(--primary-800) 100%);
+      color: #fff;
+      padding: 1.85rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .score-pill-box {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: var(--radius-xl);
+      padding: 1rem 1.5rem;
+    }
+
+    .score-big {
+      font-size: 2.15rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--border-light);
+      background: var(--bg-subtle);
+    }
+
+    .metric-cell {
+      padding: 1.15rem 1rem;
+      text-align: center;
+      border-right: 1px solid var(--border-light);
+    }
+
+    .metric-cell:last-child {
+      border-right: none;
+    }
+
+    .metric-val {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-top: 0.25rem;
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: 1.25rem;
+      margin: 1.25rem 0;
+    }
+
+    .cat-bar-item {
+      margin-bottom: 1rem;
+    }
+
+    .cat-bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .topic-chip {
+      display: inline-block;
+      padding: 0.3rem 0.65rem;
+      border-radius: 7px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      margin: 0 0.4rem 0.4rem 0;
+      background: var(--rose-50);
+      color: var(--rose-700);
+      border: 1px solid var(--rose-200);
+    }
+
+    .topic-chip.mastered {
+      background: var(--emerald-50);
+      color: var(--emerald-700);
+      border-color: var(--emerald-200);
+    }
+
+    /* Filter Tabs */
+    .filter-bar {
+      display: inline-flex;
+      background: var(--bg-muted);
+      padding: 4px;
+      border-radius: 10px;
+      gap: 4px;
+    }
+
+    .filter-btn {
+      border: none;
+      background: transparent;
+      padding: 0.4rem 0.85rem;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .filter-btn.active {
+      background: #fff;
+      color: var(--text-main);
+      box-shadow: var(--shadow-xs);
+    }
+
+    /* Review Cards */
+    .review-item {
+      padding: 1.35rem 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .review-item:last-child {
+      border-bottom: none;
+    }
+
+    .status-tag {
+      padding: 0.2rem 0.65rem;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .status-correct {
+      background: var(--emerald-50);
+      color: var(--emerald-700);
+      border: 1px solid var(--emerald-200);
+    }
+
+    .status-partial {
+      background: var(--amber-50);
+      color: var(--amber-700);
+      border: 1px solid var(--amber-200);
+    }
+
+    .status-incorrect {
+      background: var(--rose-50);
+      color: var(--rose-700);
+      border: 1px solid var(--rose-200);
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+      margin-top: 0.85rem;
+    }
+
+    .compare-box {
+      padding: 0.8rem 0.95rem;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-light);
+      font-size: 0.86rem;
+    }
+
+    .explanation-box {
+      margin-top: 0.75rem;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-lg);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .site-footer {
+      background: #fff;
+      border-top: 1px solid var(--border-light);
+      padding: 1.15rem 1.25rem;
+      margin-top: 2.5rem;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 900px) {
+      .exam-layout {
+        grid-template-columns: 1fr;
       }
-      to {
-        opacity: 1;
-        transform: translateY(0);
+      .map-sidebar.mobile-collapsed {
+        display: none;
+      }
+      .results-grid {
+        grid-template-columns: 1fr;
       }
     }
-    /* Custom subtle scrollbar */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #f1f5f9;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #94a3b8;
+
+    @media (max-width: 640px) {
+      .blueprint-grid,
+      .tf-grid,
+      .compare-grid {
+        grid-template-columns: 1fr;
+      }
+      .metrics-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .metric-cell:nth-child(2) {
+        border-right: none;
+      }
+      .metric-cell:nth-child(1),
+      .metric-cell:nth-child(2) {
+        border-bottom: 1px solid var(--border-light);
+      }
+      .question-body,
+      .card-body {
+        padding: 1.35rem 1.25rem;
+      }
+      .hide-sm {
+        display: none !important;
+      }
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-blue-100 selection:text-blue-900">
+<body>
 
   <!-- Top Academic Navigation Header -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-blue-700 text-white flex items-center justify-center shrink-0 shadow-sm">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
           </svg>
         </div>
-        <div class="truncate">
-          <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">Philippine Law on Contracts</h1>
-          <p class="text-xs text-slate-500 truncate">75-Item Comprehensive Assessment &bull; Civil Code Reviewer</p>
+        <div class="brand-text">
+          <h1>Philippine Law on Contracts</h1>
+          <p>75-Item Comprehensive Assessment &bull; Civil Code Reviewer</p>
         </div>
       </div>
 
-      <div id="header-controls" class="hidden items-center gap-2 sm:gap-3 shrink-0">
-        <span id="header-answered-badge" class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200">
-          0 / 75 Answered
-        </span>
-        <button id="toggle-map-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition cursor-pointer">
-          <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <div id="header-controls" class="header-actions hidden">
+        <span id="header-answered-badge" class="badge-pill hide-sm">0 / 75 Answered</span>
+        <button id="toggle-map-btn" type="button" class="btn btn-outline" style="padding: 0.45rem 0.85rem; font-size: 0.8rem;">
+          <svg width="16" height="16" fill="none" stroke="#2563eb" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
           </svg>
           <span>Item Map</span>
@@ -101,91 +987,74 @@
   </header>
 
   <!-- Main Content Container -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+  <main class="main-container">
 
     <!-- ==================== SCREEN 1: INTRO / EXAM BRIEFING ==================== -->
-    <section id="intro-screen" class="max-w-3xl mx-auto fade-in">
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="bg-gradient-to-r from-blue-800 via-blue-700 to-blue-600 px-6 sm:px-8 py-8 text-white">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-blue-50 text-xs font-semibold tracking-wide uppercase mb-3">
-            Academic Assessment Platform
-          </div>
-          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">
-            Law on Contracts (Arts. 1305–1409)
-          </h2>
-          <p class="text-blue-100 text-sm sm:text-base leading-relaxed">
-            A 75-item examination strictly derived from your <span class="font-semibold text-white">Obligation Reviewer (Contracts)</span> study material covering Essential Elements, Vices of Consent, Forms, Basic Principles, and Defective Contracts.
+    <section id="intro-screen" class="intro-wrapper fade-in">
+      <div class="card">
+        <div class="hero-banner">
+          <span class="hero-tag">Academic Assessment Platform</span>
+          <h2>Law on Contracts (Arts. 1305–1409)</h2>
+          <p>
+            A 75-item examination strictly derived from your <strong>Obligation Reviewer (Contracts)</strong> study material covering Essential Elements, Vices of Consent, Forms, Basic Principles, and Defective Contracts.
           </p>
         </div>
 
-        <div class="p-6 sm:p-8 space-y-6">
-          <!-- Exam Structure Breakdown -->
-          <div>
-            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Examination Blueprint (75 Items Total)</h3>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex items-start gap-3">
-                <span class="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 font-bold text-xs flex items-center justify-center shrink-0">I</span>
-                <div>
-                  <div class="font-semibold text-slate-900 text-sm">Part I – Multiple Choice</div>
-                  <div class="text-xs text-slate-500 mt-0.5">20 items &bull; Conceptual, factual &amp; situational</div>
-                </div>
+        <div class="card-body">
+          <h3 class="section-label">Examination Blueprint (75 Items Total)</h3>
+          <div class="blueprint-grid">
+            <div class="blueprint-item">
+              <span class="part-badge">I</span>
+              <div>
+                <div class="blueprint-title">Part I – Multiple Choice</div>
+                <div class="blueprint-sub">20 items &bull; Conceptual, factual &amp; situational</div>
               </div>
-              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex items-start gap-3">
-                <span class="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 font-bold text-xs flex items-center justify-center shrink-0">II</span>
-                <div>
-                  <div class="font-semibold text-slate-900 text-sm">Part II – Identification</div>
-                  <div class="text-xs text-slate-500 mt-0.5">40 items &bull; Legal terms, principles &amp; remedies</div>
-                </div>
+            </div>
+            <div class="blueprint-item">
+              <span class="part-badge">II</span>
+              <div>
+                <div class="blueprint-title">Part II – Identification</div>
+                <div class="blueprint-sub">40 items &bull; Legal terms, principles &amp; remedies</div>
               </div>
-              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex items-start gap-3">
-                <span class="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 font-bold text-xs flex items-center justify-center shrink-0">III</span>
-                <div>
-                  <div class="font-semibold text-slate-900 text-sm">Part III – Enumeration</div>
-                  <div class="text-xs text-slate-500 mt-0.5">10 items &bull; Elements &amp; requisites (partial credit)</div>
-                </div>
+            </div>
+            <div class="blueprint-item">
+              <span class="part-badge">III</span>
+              <div>
+                <div class="blueprint-title">Part III – Enumeration</div>
+                <div class="blueprint-sub">10 items &bull; Elements &amp; requisites (partial credit)</div>
               </div>
-              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex items-start gap-3">
-                <span class="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 font-bold text-xs flex items-center justify-center shrink-0">IV</span>
-                <div>
-                  <div class="font-semibold text-slate-900 text-sm">Part IV – True or False</div>
-                  <div class="text-xs text-slate-500 mt-0.5">5 items &bull; Doctrinal accuracy verification</div>
-                </div>
+            </div>
+            <div class="blueprint-item">
+              <span class="part-badge">IV</span>
+              <div>
+                <div class="blueprint-title">Part IV – True or False</div>
+                <div class="blueprint-sub">5 items &bull; Doctrinal accuracy verification</div>
               </div>
             </div>
           </div>
 
-          <!-- Assessment Rules & Options -->
-          <div class="bg-blue-50/70 border border-blue-100 rounded-xl p-4 sm:p-5 space-y-3">
-            <div class="flex items-center justify-between gap-4">
+          <div class="settings-box">
+            <div class="settings-row">
               <div>
-                <div class="text-sm font-semibold text-slate-900">Randomize Question &amp; Option Order</div>
-                <div class="text-xs text-slate-600">Shuffles question sequence and multiple-choice options for active recall.</div>
+                <div style="font-size: 0.9rem; font-weight: 700; color: var(--text-main);">Randomize Question &amp; Option Order</div>
+                <div style="font-size: 0.78rem; color: var(--text-secondary);">Shuffles question sequence and multiple-choice options for active recall.</div>
               </div>
-              <label class="relative inline-flex items-center cursor-pointer shrink-0">
-                <input type="checkbox" id="shuffle-toggle" class="sr-only peer" checked />
-                <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+              <label class="switch" aria-label="Randomize Question and Option Order">
+                <input type="checkbox" id="shuffle-toggle" checked />
+                <span class="slider"></span>
               </label>
             </div>
-            <ul class="text-xs text-slate-600 space-y-1.5 pt-2 border-t border-blue-200/60">
-              <li class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
-                Navigate freely between items and modify answers anytime before final submission.
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
-                Answer keys and explanations remain hidden until the entire exam is submitted.
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
-                Enumeration items award proportional partial credit for each accurate element provided.
-              </li>
+            <ul class="settings-list">
+              <li>Navigate freely between items and modify answers anytime before final submission.</li>
+              <li>Answer keys and explanations remain hidden until the entire exam is submitted.</li>
+              <li>Enumeration items award proportional partial credit for each accurate element provided.</li>
             </ul>
           </div>
 
-          <div class="pt-2 flex flex-col sm:flex-row items-center justify-end gap-3">
-            <button id="start-exam-btn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-semibold text-sm sm:text-base shadow-sm transition cursor-pointer">
+          <div style="display: flex; justify-content: flex-end;">
+            <button id="start-exam-btn" type="button" class="btn btn-primary btn-lg">
               <span>Begin 75-Item Examination</span>
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
               </svg>
             </button>
@@ -195,75 +1064,49 @@
     </section>
 
     <!-- ==================== SCREEN 2: ACTIVE EXAMINATION ==================== -->
-    <section id="exam-screen" class="hidden space-y-6">
+    <section id="exam-screen" class="hidden">
       <!-- Progress Bar & Status Card -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-          <div class="flex items-center gap-2">
-            <span id="question-counter" class="text-sm font-bold text-slate-900">Question 1 of 75</span>
-            <span class="text-slate-300">&bull;</span>
-            <span id="question-part-label" class="text-xs font-semibold text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-md">
-              Part I – Multiple Choice
-            </span>
+      <div class="card progress-card">
+        <div class="progress-meta">
+          <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+            <span id="question-counter" style="font-size: 0.9rem; font-weight: 700;">Question 1 of 75</span>
+            <span style="color: var(--border-medium);">&bull;</span>
+            <span id="question-part-label" class="part-pill">Part I – Multiple Choice</span>
           </div>
-          <div class="text-xs font-medium text-slate-500">
-            Progress: <span id="progress-percent" class="font-bold text-slate-700">1%</span>
+          <div style="font-size: 0.78rem; color: var(--text-muted);">
+            Progress: <strong id="progress-percent" style="color: var(--text-secondary);">1%</strong>
           </div>
         </div>
-        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-          <div id="progress-bar" class="h-full bg-blue-600 rounded-full transition-all duration-300" style="width: 1.3%"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== SCREEN 2: ACTIVE EXAMINATION ==================== -->
-    <section id="exam-screen" class="hidden space-y-6">
-      <!-- Progress Bar & Status Card -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-          <div class="flex items-center gap-2">
-            <span id="question-counter" class="text-sm font-bold text-slate-900">Question 1 of 50</span>
-            <span class="text-slate-300">&bull;</span>
-            <span id="question-part-label" class="text-xs font-semibold text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-md">
-              Part I – Multiple Choice
-            </span>
-          </div>
-          <div class="text-xs font-medium text-slate-500">
-            Progress: <span id="progress-percent" class="font-bold text-slate-700">2%</span>
-          </div>
-        </div>
-        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-          <div id="progress-bar" class="h-full bg-blue-600 rounded-full transition-all duration-300" style="width: 2%"></div>
+        <div class="progress-track">
+          <div id="progress-bar" class="progress-fill" style="width: 1.3%"></div>
         </div>
       </div>
 
-      <!-- Main Layout Grid: Question Card + Desktop Sidebar Navigator -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <!-- Question Card -->
-        <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-          <div id="question-container" class="p-6 sm:p-8 fade-in">
+      <!-- Main Layout Grid: Question Card + Sidebar Navigator -->
+      <div class="exam-layout">
+        <div class="card">
+          <div id="question-container" class="question-body fade-in">
             <!-- Dynamically populated question content -->
           </div>
 
-          <!-- Footer Navigation Controls -->
-          <div class="bg-slate-50 border-t border-slate-200 px-6 py-4 flex flex-wrap items-center justify-between gap-3">
-            <button id="prev-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 disabled:opacity-40 disabled:pointer-events-none transition cursor-pointer">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <div class="card-footer">
+            <button id="prev-btn" type="button" class="btn btn-outline">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
               </svg>
               <span>Previous Question</span>
             </button>
 
-            <div class="flex items-center gap-2.5 ml-auto">
-              <button id="next-btn" type="button" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-sm font-semibold bg-blue-600 text-white hover:bg-blue-700 transition cursor-pointer shadow-xs">
+            <div class="footer-right">
+              <button id="next-btn" type="button" class="btn btn-primary">
                 <span>Next Question</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
                 </svg>
               </button>
 
-              <button id="submit-exam-btn" type="button" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition cursor-pointer shadow-xs">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <button id="submit-exam-btn" type="button" class="btn btn-emerald">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
                 </svg>
                 <span>Submit Examination</span>
@@ -272,130 +1115,102 @@
           </div>
         </div>
 
-        <!-- Question Map Sidebar (Collapsible on mobile, visible on lg) -->
-        <aside id="item-map-panel" class="hidden lg:block lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
-          <div class="flex items-center justify-between mb-3">
-            <h3 class="text-sm font-bold text-slate-900">Question Navigator</h3>
-            <span id="map-answered-count" class="text-xs font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-md">0/75</span>
+        <!-- Question Map Sidebar -->
+        <aside id="item-map-panel" class="card map-sidebar mobile-collapsed">
+          <div class="map-header">
+            <h3 style="margin: 0; font-size: 0.9rem; font-weight: 700;">Question Navigator</h3>
+            <span id="map-answered-count" class="part-pill">0/75</span>
           </div>
-          <div class="flex items-center gap-4 text-[11px] text-slate-500 mb-4 pb-3 border-b border-slate-100">
-            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-blue-600 inline-block"></span> Current</span>
-            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-blue-100 border border-blue-300 inline-block"></span> Answered</span>
-            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-slate-100 border border-slate-300 inline-block"></span> Unanswered</span>
+          <div class="map-legend">
+            <span><span class="legend-dot" style="background: var(--primary-600);"></span>Current</span>
+            <span><span class="legend-dot" style="background: var(--primary-100); border: 1px solid var(--primary-300);"></span>Answered</span>
+            <span><span class="legend-dot" style="background: var(--bg-muted); border: 1px solid var(--border-medium);"></span>Unanswered</span>
           </div>
-          <div id="question-grid" class="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-5 gap-2 max-h-[380px] overflow-y-auto pr-1">
+          <div id="question-grid" class="question-grid">
             <!-- Dynamically populated buttons 1..75 -->
           </div>
         </aside>
       </div>
     </section>
 
-    <!-- ==================== CONFIRMATION MODAL (Custom, No window.confirm) ==================== -->
-    <div id="submit-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-      <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 shadow-xl fade-in">
-        <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-4">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+    <!-- ==================== CONFIRMATION MODAL ==================== -->
+    <div id="submit-modal" class="modal-backdrop hidden">
+      <div class="modal-box fade-in">
+        <div style="width: 44px; height: 44px; border-radius: 12px; background: var(--primary-50); color: var(--primary-600); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem;">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
         </div>
-        <h3 class="text-lg font-bold text-slate-900 mb-1">Submit Final Examination?</h3>
-        <p id="submit-modal-msg" class="text-sm text-slate-600 leading-relaxed mb-6">
+        <h3 style="margin: 0 0 0.4rem 0; font-size: 1.15rem; font-weight: 700;">Submit Final Examination?</h3>
+        <p id="submit-modal-msg" style="margin: 0 0 1.35rem 0; font-size: 0.88rem; color: var(--text-secondary);">
           You have answered 75 of 75 questions. Once submitted, your answers will be graded and the complete answer key with explanations will be revealed.
         </p>
-        <div class="flex items-center justify-end gap-3">
-          <button id="cancel-submit-btn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition cursor-pointer">
-            Review Answers
-          </button>
-          <button id="confirm-submit-btn" type="button" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 transition cursor-pointer">
-            Confirm &amp; Grade Exam
-          </button>
+        <div style="display: flex; justify-content: flex-end; gap: 0.65rem;">
+          <button id="cancel-submit-btn" type="button" class="btn btn-soft">Review Answers</button>
+          <button id="confirm-submit-btn" type="button" class="btn btn-primary">Confirm &amp; Grade Exam</button>
         </div>
       </div>
     </div>
 
     <!-- ==================== SCREEN 3: RESULTS & PERFORMANCE DASHBOARD ==================== -->
-    <section id="results-screen" class="hidden space-y-6 fade-in">
-      <!-- Top Score Summary Banner -->
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-        <div class="bg-gradient-to-r from-slate-900 via-blue-900 to-blue-800 px-6 sm:px-8 py-7 text-white flex flex-col md:flex-row md:items-center justify-between gap-6">
+    <section id="results-screen" class="hidden fade-in">
+      <div class="card">
+        <div class="results-banner">
           <div>
-            <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-blue-200 text-xs font-semibold uppercase tracking-wider mb-2">
-              Official Examination Results
-            </span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Performance &amp; Diagnostic Report</h2>
-            <p class="text-blue-100 text-sm mt-1">Philippine Law on Contracts (Arts. 1305–1409)</p>
+            <span class="hero-tag">Official Examination Results</span>
+            <h2 style="margin: 0 0 0.3rem 0; font-size: 1.65rem; font-weight: 800;">Performance &amp; Diagnostic Report</h2>
+            <p style="margin: 0; font-size: 0.88rem; color: var(--primary-100);">Philippine Law on Contracts (Arts. 1305–1409)</p>
           </div>
-          <div class="flex items-center gap-4 bg-white/10 backdrop-blur-xs border border-white/15 rounded-2xl px-6 py-4 shrink-0">
+          <div class="score-pill-box">
             <div>
-              <div class="text-xs uppercase tracking-wider text-blue-200 font-semibold">Total Score</div>
-              <div class="text-3xl sm:text-4xl font-extrabold text-white">
-                <span id="res-total-score">0</span><span class="text-lg font-medium text-blue-200"> / 75</span>
-              </div>
+              <div style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--primary-200); font-weight: 700;">Total Score</div>
+              <div class="score-big"><span id="res-total-score">0</span><span style="font-size: 1.1rem; font-weight: 500; color: var(--primary-200);"> / 75</span></div>
             </div>
-            <div class="h-10 w-px bg-white/20"></div>
+            <div style="width: 1px; height: 42px; background: rgba(255,255,255,0.2);"></div>
             <div>
-              <div class="text-xs uppercase tracking-wider text-blue-200 font-semibold">Percentage</div>
-              <div id="res-percentage" class="text-3xl sm:text-4xl font-extrabold text-emerald-300">0%</div>
+              <div style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--primary-200); font-weight: 700;">Percentage</div>
+              <div id="res-percentage" class="score-big" style="color: #6ee7b7;">0%</div>
             </div>
           </div>
         </div>
 
-        <!-- Quick Metric Counters -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 bg-slate-50/70">
-          <div class="p-4 sm:p-5 text-center">
-            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Fully Correct</div>
-            <div id="res-correct-count" class="text-2xl font-extrabold text-emerald-600 mt-1">0</div>
+        <div class="metrics-row">
+          <div class="metric-cell">
+            <div class="section-label" style="margin: 0;">Fully Correct</div>
+            <div id="res-correct-count" class="metric-val" style="color: var(--emerald-600);">0</div>
           </div>
-          <div class="p-4 sm:p-5 text-center">
-            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Partial Credit</div>
-            <div id="res-partial-count" class="text-2xl font-extrabold text-amber-600 mt-1">0</div>
+          <div class="metric-cell">
+            <div class="section-label" style="margin: 0;">Partial Credit</div>
+            <div id="res-partial-count" class="metric-val" style="color: var(--amber-600);">0</div>
           </div>
-          <div class="p-4 sm:p-5 text-center">
-            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Incorrect</div>
-            <div id="res-incorrect-count" class="text-2xl font-extrabold text-rose-600 mt-1">0</div>
+          <div class="metric-cell">
+            <div class="section-label" style="margin: 0;">Incorrect</div>
+            <div id="res-incorrect-count" class="metric-val" style="color: var(--rose-600);">0</div>
           </div>
-          <div class="p-4 sm:p-5 text-center">
-            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Academic Standing</div>
-            <div id="res-standing" class="text-lg font-extrabold text-blue-700 mt-1.5">—</div>
+          <div class="metric-cell">
+            <div class="section-label" style="margin: 0;">Academic Standing</div>
+            <div id="res-standing" style="font-size: 1.05rem; font-weight: 800; color: var(--primary-700); margin-top: 0.45rem;">—</div>
           </div>
         </div>
       </div>
 
-      <!-- Category Breakdown & Weakest Areas Analysis -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- Category Breakdown -->
-        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
-          <h3 class="text-base font-bold text-slate-900 mb-4">Performance per Examination Category</h3>
-          <div id="category-breakdown" class="space-y-4">
-            <!-- Dynamically populated category progress bars -->
-          </div>
+      <div class="results-grid">
+        <div class="card card-body">
+          <h3 style="margin: 0 0 1.15rem 0; font-size: 1rem; font-weight: 700;">Performance per Examination Category</h3>
+          <div id="category-breakdown"></div>
         </div>
 
-        <!-- Instructor Assessment & Weakest Areas -->
-        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 shadow-xs flex flex-col justify-between">
+        <div class="card card-body" style="display: flex; flex-direction: column; justify-content: space-between;">
           <div>
-            <div class="flex items-center gap-2 mb-3">
-              <div class="w-8 h-8 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-                </svg>
-              </div>
-              <h3 class="text-base font-bold text-slate-900">Instructor Diagnostic &amp; Focus Areas</h3>
-            </div>
-            <p id="instructor-assessment" class="text-sm text-slate-600 leading-relaxed mb-4">
-              <!-- Populated dynamically -->
-            </p>
-            <div>
-              <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Topics Requiring Further Review</div>
-              <div id="weak-topics-list" class="flex flex-wrap gap-2">
-                <!-- Populated dynamically -->
-              </div>
-            </div>
+            <h3 style="margin: 0 0 0.65rem 0; font-size: 1rem; font-weight: 700;">Instructor Diagnostic &amp; Focus Areas</h3>
+            <p id="instructor-assessment" style="margin: 0 0 1.1rem 0; font-size: 0.87rem; color: var(--text-secondary);"></p>
+            <div class="section-label">Topics Requiring Further Review</div>
+            <div id="weak-topics-list"></div>
           </div>
 
-          <div class="pt-5 mt-5 border-t border-slate-100">
-            <button id="retake-exam-btn" type="button" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition cursor-pointer">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <div style="padding-top: 1.15rem; margin-top: 1.15rem; border-top: 1px solid var(--border-light);">
+            <button id="retake-exam-btn" type="button" class="btn btn-primary" style="width: 100%;">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
               </svg>
               <span>Retake Examination (Re-shuffled)</span>
@@ -404,36 +1219,27 @@
         </div>
       </div>
 
-      <!-- Detailed Question-by-Question Review -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200">
+      <div class="card card-body">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-bottom: 1.15rem; border-bottom: 1px solid var(--border-light);">
           <div>
-            <h3 class="text-lg font-bold text-slate-900">Detailed Item Review &amp; Answer Key</h3>
-            <p class="text-xs text-slate-500 mt-0.5">Review your responses, correct answers, corrected statements, and legal explanations.</p>
+            <h3 style="margin: 0; font-size: 1.1rem; font-weight: 700;">Detailed Item Review &amp; Answer Key</h3>
+            <p style="margin: 0.2rem 0 0 0; font-size: 0.78rem; color: var(--text-muted);">Review your responses, correct answers, corrected statements, and legal explanations.</p>
           </div>
-          <div class="inline-flex rounded-xl bg-slate-100 p-1 self-start sm:self-auto">
-            <button type="button" data-filter="all" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-xs transition cursor-pointer">
-              All (75)
-            </button>
-            <button type="button" data-filter="incorrect" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer">
-              Missed / Partial
-            </button>
-            <button type="button" data-filter="correct" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer">
-              Correct
-            </button>
+          <div class="filter-bar">
+            <button type="button" data-filter="all" class="filter-btn active">All (75)</button>
+            <button type="button" data-filter="incorrect" class="filter-btn">Missed / Partial</button>
+            <button type="button" data-filter="correct" class="filter-btn">Correct</button>
           </div>
         </div>
 
-        <div id="review-items-container" class="divide-y divide-slate-200 mt-2">
-          <!-- Dynamically populated review cards -->
-        </div>
+        <div id="review-items-container"></div>
       </div>
     </section>
 
   </main>
 
-  <footer class="bg-white border-t border-slate-200 py-5 mt-12">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+  <footer class="site-footer">
+    <div class="footer-inner">
       <span>Philippine Civil Law &bull; Law on Contracts (Articles 1305–1409, New Civil Code)</span>
       <span>Strictly sourced from provided study materials</span>
     </div>
@@ -516,7 +1322,7 @@
         part: 'Part I – Multiple Choice',
         type: 'mc',
         topic: 'Simulation of Contracts',
-        question: 'A and B executed a Deed of Sale indicating ₱1.00 as the purchase price, concealing their true agreement of donation. What is the legal consequence?',
+        question: 'A and B executed a Deed of Sale indicating P1.00 as the purchase price, concealing their true agreement of donation. What is the legal consequence?',
         options: [
           'They shall be bound by their real agreement of donation (Relative Simulation).',
           'The contract is completely void and produces no legal effect (Absolute Simulation).',
@@ -524,7 +1330,7 @@
           'The contract is unenforceable under the Statute of Frauds.'
         ],
         correctAnswer: 'They shall be bound by their real agreement of donation (Relative Simulation).',
-        explanation: 'In Relative Simulation, if the parties merely conceal their true agreement (such as disguising a donation as a ₱1.00 sale), they shall be bound by their real agreement.'
+        explanation: 'In Relative Simulation, if the parties merely conceal their true agreement (such as disguising a donation as a P1.00 sale), they shall be bound by their real agreement.'
       },
       {
         id: 'mc-6',
@@ -608,13 +1414,13 @@
         topic: 'Forms of Contract',
         question: 'Which of the following contracts requires a specific form for purposes of VALIDITY?',
         options: [
-          'Donation of personal property exceeding ₱5,000, which must be in writing',
+          'Donation of personal property exceeding P5,000, which must be in writing',
           'An agreement that by its terms is not to be performed within a year from the making thereof',
           'A special promise to answer for the debt, default, or miscarriage of another',
           'A lease of real property for a period longer than one year'
         ],
-        correctAnswer: 'Donation of personal property exceeding ₱5,000, which must be in writing',
-        explanation: 'Donations of personal property exceeding ₱5,000 require the donation to be in writing for validity. The other options fall under the Statute of Frauds (required for enforceability).'
+        correctAnswer: 'Donation of personal property exceeding P5,000, which must be in writing',
+        explanation: 'Donations of personal property exceeding P5,000 require the donation to be in writing for validity. The other options fall under the Statute of Frauds (required for enforceability).'
       },
       {
         id: 'mc-12',
@@ -623,13 +1429,13 @@
         topic: 'Basic Principles of Contracts',
         question: 'Which Latin maxim expresses the Principle of Relativity of Contracts under Article 1311?',
         options: [
-          'Res inter alios acta aliis neque nocet prodest',
+          'Res inter alios acta aliis neque nocit prodest',
           'Pacta sunt servanda',
           'Dura lex sed lex',
           'Caveat emptor'
         ],
-        correctAnswer: 'Res inter alios acta aliis neque nocet prodest',
-        explanation: '"Res inter alios acta aliis neque nocet prodest" (a thing done between others does not harm or benefit others) expresses the Principle of Relativity under Art. 1311.'
+        correctAnswer: 'Res inter alios acta aliis neque nocit prodest',
+        explanation: '"Res inter alios acta aliis neque nocit prodest" (a thing done between others does not harm or benefit others) expresses the Principle of Relativity under Art. 1311.'
       },
       {
         id: 'mc-13',
@@ -981,7 +1787,7 @@
         question: 'A type of simulation where the contracting parties merely conceal their true agreement and remain bound by their real agreement.',
         acceptedAnswers: ['relative simulation'],
         displayAnswer: 'Relative Simulation',
-        explanation: 'In Relative Simulation, the parties merely conceal their true agreement (e.g., disguising a donation as a ₱1.00 sale) and are bound by their real agreement.'
+        explanation: 'In Relative Simulation, the parties merely conceal their true agreement (e.g., disguising a donation as a P1.00 sale) and are bound by their real agreement.'
       },
       {
         id: 'id-24',
@@ -1422,10 +2228,9 @@
      */
     let activeQuestions = [];
     let currentIndex = 0;
-    let userAnswers = {}; // keyed by question.id
+    let userAnswers = {};
     let isSubmitted = false;
 
-    // DOM Elements
     const introScreen = document.getElementById('intro-screen');
     const examScreen = document.getElementById('exam-screen');
     const resultsScreen = document.getElementById('results-screen');
@@ -1450,7 +2255,6 @@
     const cancelSubmitBtn = document.getElementById('cancel-submit-btn');
     const confirmSubmitBtn = document.getElementById('confirm-submit-btn');
 
-    // Fisher-Yates Shuffle
     function shuffleArray(arr) {
       const copy = [...arr];
       for (let i = copy.length - 1; i > 0; i--) {
@@ -1460,13 +2264,12 @@
       return copy;
     }
 
-    // String normalization for fair Identification & Enumeration checking
     function normalizeText(str) {
       if (!str || typeof str !== 'string') return '';
       return str
         .toLowerCase()
-        .replace(/\(.*?\)/g, ' ') // remove parenthetical remarks
-        .replace(/[^a-z0-9\s]/g, ' ') // strip punctuation
+        .replace(/\(.*?\)/g, ' ')
+        .replace(/[^a-z0-9\s]/g, ' ')
         .replace(/\b(a|an|the|of|to|in|for|by|with|and|or)\b/g, ' ')
         .replace(/\s+/g, ' ')
         .trim();
@@ -1485,11 +2288,9 @@
         if (rawClean === rawVariant || normUser === normVariant) {
           return true;
         }
-        // Allow plural/singular flexibility (e.g., minor vs minors, contract vs contracts)
         if (normUser + 's' === normVariant || normUser === normVariant + 's') {
           return true;
         }
-        // Allow key phrase containment if user wrote a slightly fuller phrase from the PDF
         if (normVariant.length >= 6 && normUser.includes(normVariant)) {
           return true;
         }
@@ -1497,7 +2298,6 @@
       return false;
     }
 
-    // Check whether a question has been answered by the user
     function isQuestionAnswered(q) {
       const ans = userAnswers[q.id];
       if (q.type === 'mc') return typeof ans === 'string' && ans.length > 0;
@@ -1524,7 +2324,7 @@
       currentIndex = 0;
       userAnswers = {};
 
-      let prepared = QUESTION_BANK.map(q => {
+      const prepared = QUESTION_BANK.map(q => {
         if (q.type === 'mc') {
           return {
             ...q,
@@ -1540,7 +2340,6 @@
       resultsScreen.classList.add('hidden');
       examScreen.classList.remove('hidden');
       headerControls.classList.remove('hidden');
-      headerControls.classList.add('flex');
 
       renderQuestion();
       renderQuestionMap();
@@ -1555,42 +2354,31 @@
       questionCounter.textContent = `Question ${currentIndex + 1} of ${total}`;
       questionPartLabel.textContent = q.part;
 
-      // Re-trigger subtle animation
       questionContainer.classList.remove('fade-in');
       void questionContainer.offsetWidth;
       questionContainer.classList.add('fade-in');
 
       let html = `
-        <div class="mb-6">
-          <div class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 mb-2">
-            <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
-            <span>Topic: ${q.topic}</span>
+        <div>
+          <div class="topic-tag">
+            <span class="topic-dot"></span>
+            <span>Topic: ${escapeHtml(q.topic)}</span>
           </div>
-          <h2 class="text-lg sm:text-xl font-bold text-slate-900 leading-snug">
-            ${escapeHtml(q.question)}
-          </h2>
+          <h2 class="question-text">${escapeHtml(q.question)}</h2>
         </div>
       `;
 
       if (q.type === 'mc') {
         const letters = ['A', 'B', 'C', 'D'];
         const selected = userAnswers[q.id] || '';
-        html += `<div class="space-y-3" role="radiogroup">`;
+        html += `<div class="options-stack" role="radiogroup">`;
         q.shuffledOptions.forEach((opt, idx) => {
           const isSelected = selected === opt;
           html += `
-            <button type="button" data-mc-option="${escapeHtml(opt)}"
-              class="mc-option-btn w-full text-left p-4 rounded-xl border transition flex items-start gap-3.5 cursor-pointer ${
-                isSelected
-                  ? 'border-blue-600 bg-blue-50/70 ring-2 ring-blue-600/20'
-                  : 'border-slate-200 bg-white hover:border-blue-300 hover:bg-slate-50'
-              }">
-              <span class="w-7 h-7 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 transition ${
-                isSelected ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600'
-              }">
-                ${letters[idx]}
-              </span>
-              <span class="text-sm sm:text-base text-slate-800 leading-relaxed font-medium">${escapeHtml(opt)}</span>
+            <button type="button" data-option-idx="${idx}"
+              class="mc-option-btn ${isSelected ? 'selected' : ''}">
+              <span class="opt-letter">${letters[idx]}</span>
+              <span class="opt-label">${escapeHtml(opt)}</span>
             </button>
           `;
         });
@@ -1598,8 +2386,8 @@
       } else if (q.type === 'id') {
         const currentVal = userAnswers[q.id] || '';
         html += `
-          <div class="space-y-2">
-            <label for="id-answer-input" class="block text-xs font-semibold uppercase tracking-wider text-slate-500">
+          <div>
+            <label for="id-answer-input" class="section-label">
               Your Answer (Term / Legal Principle / Concept)
             </label>
             <input
@@ -1608,9 +2396,11 @@
               value="${escapeHtml(currentVal)}"
               placeholder="Type the exact legal term or concept here..."
               autocomplete="off"
-              class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-3 focus:ring-blue-600/15 outline-none text-slate-900 text-base font-medium transition"
+              class="text-input"
             />
-            <p class="text-xs text-slate-500">Case-insensitive. Standard variations from the reviewer are accepted.</p>
+            <p style="margin: 0.5rem 0 0 0; font-size: 0.76rem; color: var(--text-muted);">
+              Case-insensitive. Standard variations from the reviewer are accepted.
+            </p>
           </div>
         `;
       } else if (q.type === 'enum') {
@@ -1618,66 +2408,46 @@
           ? userAnswers[q.id]
           : Array(q.count).fill('');
         html += `
-          <div class="space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                Provide ${q.count} Required Items (Any Order)
-              </span>
-              <span class="text-xs font-medium text-blue-700 bg-blue-50 px-2 py-0.5 rounded-md">
-                Partial credit enabled
-              </span>
+          <div>
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
+              <span class="section-label" style="margin: 0;">Provide ${q.count} Required Items (Any Order)</span>
+              <span class="part-pill">Partial credit enabled</span>
             </div>
-            <div class="space-y-2.5">
         `;
         for (let i = 0; i < q.count; i++) {
           html += `
-            <div class="flex items-center gap-3">
-              <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-600 font-bold text-xs flex items-center justify-center shrink-0">
-                ${i + 1}
-              </span>
+            <div class="enum-row">
+              <span class="enum-num">${i + 1}</span>
               <input
                 type="text"
                 data-enum-index="${i}"
                 value="${escapeHtml(currentArr[i] || '')}"
                 placeholder="Enter item #${i + 1}..."
                 autocomplete="off"
-                class="enum-answer-input w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-3 focus:ring-blue-600/15 outline-none text-slate-900 text-sm sm:text-base font-medium transition"
+                class="enum-answer-input text-input"
+                style="padding: 0.65rem 0.9rem; font-size: 0.9rem;"
               />
             </div>
           `;
         }
-        html += `</div></div>`;
+        html += `</div>`;
       } else if (q.type === 'tf') {
         const currentVal = userAnswers[q.id];
         html += `
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-            <button type="button" data-tf-val="true"
-              class="tf-option-btn p-5 rounded-xl border text-left transition flex items-center gap-3.5 cursor-pointer ${
-                currentVal === true
-                  ? 'border-blue-600 bg-blue-50/70 ring-2 ring-blue-600/20'
-                  : 'border-slate-200 bg-white hover:border-blue-300 hover:bg-slate-50'
-              }">
-              <span class="w-8 h-8 rounded-lg font-bold text-sm flex items-center justify-center shrink-0 ${
-                currentVal === true ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600'
-              }">T</span>
+          <div class="tf-grid">
+            <button type="button" data-tf-val="true" class="tf-option-btn ${currentVal === true ? 'selected' : ''}">
+              <span class="opt-letter">T</span>
               <div>
-                <div class="font-bold text-slate-900 text-base">True</div>
-                <div class="text-xs text-slate-500">The statement is doctrinally accurate</div>
+                <div style="font-weight: 700; font-size: 0.98rem; color: var(--text-main);">True</div>
+                <div style="font-size: 0.76rem; color: var(--text-muted);">The statement is doctrinally accurate</div>
               </div>
             </button>
 
-            <button type="button" data-tf-val="false"
-              class="tf-option-btn p-5 rounded-xl border text-left transition flex items-center gap-3.5 cursor-pointer ${
-                currentVal === false
-                  ? 'border-blue-600 bg-blue-50/70 ring-2 ring-blue-600/20'
-                  : 'border-slate-200 bg-white hover:border-blue-300 hover:bg-slate-50'
-              }">
-              <span class="w-8 h-8 rounded-lg font-bold text-sm flex items-center justify-center shrink-0 ${
-                currentVal === false ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600'
-              }">F</span>
+            <button type="button" data-tf-val="false" class="tf-option-btn ${currentVal === false ? 'selected' : ''}">
+              <span class="opt-letter">F</span>
               <div>
-                <div class="font-bold text-slate-900 text-base">False</div>
-                <div class="text-xs text-slate-500">The statement contains an error</div>
+                <div style="font-weight: 700; font-size: 0.98rem; color: var(--text-main);">False</div>
+                <div style="font-size: 0.76rem; color: var(--text-muted);">The statement contains an error</div>
               </div>
             </button>
           </div>
@@ -1694,7 +2464,8 @@
       if (q.type === 'mc') {
         document.querySelectorAll('.mc-option-btn').forEach(btn => {
           btn.addEventListener('click', () => {
-            userAnswers[q.id] = btn.getAttribute('data-mc-option');
+            const idx = parseInt(btn.getAttribute('data-option-idx'), 10);
+            userAnswers[q.id] = q.shuffledOptions[idx];
             renderQuestion();
             updateProgressUI();
           });
@@ -1753,20 +2524,11 @@
       questionGrid.innerHTML = activeQuestions.map((q, idx) => {
         const isCurrent = idx === currentIndex;
         const answered = isQuestionAnswered(q);
+        let stateClass = '';
+        if (isCurrent) stateClass = 'current';
+        else if (answered) stateClass = 'answered';
 
-        let cls = 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200';
-        if (isCurrent) {
-          cls = 'bg-blue-600 text-white border-blue-600 ring-2 ring-blue-600/25 font-bold';
-        } else if (answered) {
-          cls = 'bg-blue-50 text-blue-800 border-blue-300 font-semibold hover:bg-blue-100';
-        }
-
-        return `
-          <button type="button" data-jump-idx="${idx}"
-            class="h-9 rounded-lg border text-xs transition flex items-center justify-center cursor-pointer ${cls}">
-            ${idx + 1}
-          </button>
-        `;
+        return `<button type="button" data-jump-idx="${idx}" class="grid-num-btn ${stateClass}">${idx + 1}</button>`;
       }).join('');
 
       document.querySelectorAll('[data-jump-idx]').forEach(btn => {
@@ -1802,7 +2564,7 @@
         'Part IV – True or False': { earned: 0, max: 5 }
       };
 
-      const topicStats = {}; // topic -> { earned, max }
+      const topicStats = {};
 
       const evaluatedItems = activeQuestions.map((q, index) => {
         if (!topicStats[q.topic]) {
@@ -1811,18 +2573,16 @@
         topicStats[q.topic].max += 1;
 
         let earned = 0;
-        let status = 'incorrect'; // 'correct' | 'partial' | 'incorrect'
+        let status = 'incorrect';
         let enumDetails = null;
 
         if (q.type === 'mc') {
-          const ans = userAnswers[q.id];
-          if (ans === q.correctAnswer) {
+          if (userAnswers[q.id] === q.correctAnswer) {
             earned = 1;
             status = 'correct';
           }
         } else if (q.type === 'tf') {
-          const ans = userAnswers[q.id];
-          if (ans === q.correctAnswer) {
+          if (userAnswers[q.id] === q.correctAnswer) {
             earned = 1;
             status = 'correct';
           }
@@ -1848,13 +2608,10 @@
 
           const correctElements = matchedBucketIndices.size;
           earned = correctElements / q.count;
-          if (correctElements === q.count) {
-            status = 'correct';
-          } else if (correctElements > 0) {
-            status = 'partial';
-          } else {
-            status = 'incorrect';
-          }
+          if (correctElements === q.count) status = 'correct';
+          else if (correctElements > 0) status = 'partial';
+          else status = 'incorrect';
+
           enumDetails = {
             correctElements,
             totalRequired: q.count,
@@ -1880,7 +2637,6 @@
         };
       });
 
-      // Render Summary Metrics
       const formattedTotal = Number.isInteger(totalPoints) ? totalPoints : totalPoints.toFixed(2);
       const percentage = ((totalPoints / 75) * 100).toFixed(1);
 
@@ -1901,21 +2657,21 @@
       catContainer.innerHTML = Object.entries(categoryStats).map(([partName, stat]) => {
         const pct = Math.round((stat.earned / stat.max) * 100);
         const earnedFmt = Number.isInteger(stat.earned) ? stat.earned : stat.earned.toFixed(2);
-        const barColor = pct >= 75 ? 'bg-blue-600' : pct >= 50 ? 'bg-amber-500' : 'bg-rose-500';
+        const barColor = pct >= 75 ? 'var(--primary-600)' : pct >= 50 ? 'var(--amber-600)' : 'var(--rose-600)';
         return `
-          <div>
-            <div class="flex items-center justify-between text-sm mb-1.5">
-              <span class="font-semibold text-slate-800">${partName}</span>
-              <span class="font-bold text-slate-700">${earnedFmt} / ${stat.max} <span class="text-xs font-medium text-slate-500">(${pct}%)</span></span>
+          <div class="cat-bar-item">
+            <div class="cat-bar-meta">
+              <span style="font-weight: 600; color: var(--text-main);">${escapeHtml(partName)}</span>
+              <span style="font-weight: 700; color: var(--text-secondary);">${earnedFmt} / ${stat.max} <span style="font-size: 0.76rem; font-weight: 500; color: var(--text-muted);">(${pct}%)</span></span>
             </div>
-            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-              <div class="h-full ${barColor} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: ${pct}%; background: ${barColor};"></div>
             </div>
           </div>
         `;
       }).join('');
 
-      // Identify Weakest Topics & Instructor Assessment
+      // Weakest Topics & Instructor Assessment
       const weakTopics = Object.entries(topicStats)
         .map(([topic, s]) => ({ topic, rate: s.earned / s.max }))
         .filter(t => t.rate < 0.75)
@@ -1925,28 +2681,23 @@
       const assessmentEl = document.getElementById('instructor-assessment');
 
       if (weakTopics.length === 0) {
-        weakListEl.innerHTML = `<span class="px-3 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold">All Topics Mastered (&ge;75%)</span>`;
+        weakListEl.innerHTML = `<span class="topic-chip mastered">All Topics Mastered (&ge;75%)</span>`;
         assessmentEl.textContent = `Outstanding command of the Philippine Law on Contracts. You demonstrated consistent accuracy across Essential Elements, Vices of Consent, Basic Principles (O-A-R-C-M), and Defective Contracts.`;
       } else {
         weakListEl.innerHTML = weakTopics.slice(0, 6).map(t => `
-          <span class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs font-semibold">
-            ${escapeHtml(t.topic)} (${Math.round(t.rate * 100)}%)
-          </span>
+          <span class="topic-chip">${escapeHtml(t.topic)} (${Math.round(t.rate * 100)}%)</span>
         `).join('');
 
         const topWeakNames = weakTopics.slice(0, 3).map(t => t.topic).join(', ');
         assessmentEl.textContent = `You scored ${formattedTotal} out of 75 (${percentage}%). To strengthen your exam readiness, prioritize revisiting your reviewer notes on ${topWeakNames}, paying close attention to statutory distinctions, prescriptive periods, and exceptions.`;
       }
 
-      // Render Filterable Review List
       renderReviewItems(evaluatedItems, 'all');
 
       document.querySelectorAll('.filter-btn').forEach(btn => {
         btn.onclick = () => {
-          document.querySelectorAll('.filter-btn').forEach(b => {
-            b.className = 'filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer';
-          });
-          btn.className = 'filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-xs transition cursor-pointer';
+          document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
           renderReviewItems(evaluatedItems, btn.getAttribute('data-filter'));
         };
       });
@@ -1963,116 +2714,119 @@
       });
 
       if (filtered.length === 0) {
-        container.innerHTML = `<div class="py-10 text-center text-sm text-slate-500">No items match this filter category.</div>`;
+        container.innerHTML = `<div style="padding: 2.5rem 0; text-align: center; font-size: 0.88rem; color: var(--text-muted);">No items match this filter category.</div>`;
         return;
       }
 
       container.innerHTML = filtered.map(item => {
         let badge = '';
         if (item.status === 'correct') {
-          badge = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Correct (+1)</span>`;
+          badge = `<span class="status-tag status-correct">Correct (+1)</span>`;
         } else if (item.status === 'partial') {
-          badge = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">Partial (+${item.earned.toFixed(2)})</span>`;
+          badge = `<span class="status-tag status-partial">Partial (+${item.earned.toFixed(2)})</span>`;
         } else {
-          badge = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">Incorrect (0)</span>`;
+          badge = `<span class="status-tag status-incorrect">Incorrect (0)</span>`;
         }
 
         let answerComparisonHtml = '';
         if (item.type === 'mc') {
-          const userStr = item.userAnswer ? escapeHtml(item.userAnswer) : '<em class="text-slate-400">No answer selected</em>';
+          const userStr = item.userAnswer ? escapeHtml(item.userAnswer) : '<em style="color: var(--text-muted);">No answer selected</em>';
+          const userBg = item.status === 'correct' ? 'background: var(--emerald-50); border-color: var(--emerald-200);' : 'background: var(--rose-50); border-color: var(--rose-200);';
           answerComparisonHtml = `
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3 text-sm">
-              <div class="p-3 rounded-xl border ${item.status === 'correct' ? 'bg-emerald-50/50 border-emerald-200' : 'bg-rose-50/50 border-rose-200'}">
-                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Your Answer</div>
-                <div class="font-medium text-slate-900">${userStr}</div>
+            <div class="compare-grid">
+              <div class="compare-box" style="${userBg}">
+                <div class="section-label" style="margin-bottom: 0.25rem;">Your Answer</div>
+                <div style="font-weight: 600;">${userStr}</div>
               </div>
-              <div class="p-3 rounded-xl border bg-blue-50/50 border-blue-200">
-                <div class="text-[11px] font-bold uppercase tracking-wider text-blue-700 mb-1">Correct Answer</div>
-                <div class="font-semibold text-slate-900">${escapeHtml(item.correctAnswer)}</div>
+              <div class="compare-box" style="background: var(--primary-50); border-color: var(--primary-200);">
+                <div class="section-label" style="margin-bottom: 0.25rem; color: var(--primary-700);">Correct Answer</div>
+                <div style="font-weight: 700;">${escapeHtml(item.correctAnswer)}</div>
               </div>
             </div>
           `;
         } else if (item.type === 'id') {
-          const userStr = (item.userAnswer && item.userAnswer.trim()) ? escapeHtml(item.userAnswer.trim()) : '<em class="text-slate-400">Blank</em>';
+          const userStr = (item.userAnswer && item.userAnswer.trim()) ? escapeHtml(item.userAnswer.trim()) : '<em style="color: var(--text-muted);">Blank</em>';
+          const userBg = item.status === 'correct' ? 'background: var(--emerald-50); border-color: var(--emerald-200);' : 'background: var(--rose-50); border-color: var(--rose-200);';
           answerComparisonHtml = `
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3 text-sm">
-              <div class="p-3 rounded-xl border ${item.status === 'correct' ? 'bg-emerald-50/50 border-emerald-200' : 'bg-rose-50/50 border-rose-200'}">
-                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Your Answer</div>
-                <div class="font-medium text-slate-900">${userStr}</div>
+            <div class="compare-grid">
+              <div class="compare-box" style="${userBg}">
+                <div class="section-label" style="margin-bottom: 0.25rem;">Your Answer</div>
+                <div style="font-weight: 600;">${userStr}</div>
               </div>
-              <div class="p-3 rounded-xl border bg-blue-50/50 border-blue-200">
-                <div class="text-[11px] font-bold uppercase tracking-wider text-blue-700 mb-1">Accepted Answer</div>
-                <div class="font-semibold text-slate-900">${escapeHtml(item.displayAnswer)}</div>
+              <div class="compare-box" style="background: var(--primary-50); border-color: var(--primary-200);">
+                <div class="section-label" style="margin-bottom: 0.25rem; color: var(--primary-700);">Accepted Answer</div>
+                <div style="font-weight: 700;">${escapeHtml(item.displayAnswer)}</div>
               </div>
             </div>
           `;
         } else if (item.type === 'enum') {
           const userInputsHtml = item.enumDetails.perInputResult.length > 0
             ? item.enumDetails.perInputResult.map((r, i) => `
-                <li class="flex items-center gap-2 text-xs sm:text-sm">
-                  <span class="font-bold ${r.matched ? 'text-emerald-600' : 'text-rose-600'}">${r.matched ? '✓' : '✗'}</span>
-                  <span class="${r.text ? 'text-slate-800' : 'text-slate-400 italic'}">${r.text ? escapeHtml(r.text) : `Item #${i + 1} left blank`}</span>
+                <li style="font-size: 0.84rem; margin-bottom: 0.25rem;">
+                  <strong style="color: ${r.matched ? 'var(--emerald-600)' : 'var(--rose-600)'};">${r.matched ? '✓' : '✗'}</strong>
+                  <span style="color: ${r.text ? 'var(--text-main)' : 'var(--text-muted)'};">${r.text ? escapeHtml(r.text) : `Item #${i + 1} left blank`}</span>
                 </li>
               `).join('')
-            : `<li class="text-xs text-slate-400 italic">No items provided</li>`;
+            : `<li style="font-size: 0.82rem; color: var(--text-muted); font-style: italic;">No items provided</li>`;
 
           const expectedListHtml = item.displayAnswers.map((ans, i) => `
-            <li class="text-xs sm:text-sm text-slate-900 font-medium">${i + 1}. ${escapeHtml(ans)}</li>
+            <li style="font-size: 0.84rem; font-weight: 600; margin-bottom: 0.25rem;">${i + 1}. ${escapeHtml(ans)}</li>
           `).join('');
 
           answerComparisonHtml = `
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
-              <div class="p-3 rounded-xl border bg-slate-50 border-slate-200">
-                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+            <div class="compare-grid">
+              <div class="compare-box" style="background: var(--bg-subtle);">
+                <div class="section-label" style="margin-bottom: 0.35rem;">
                   Your Entries (${item.enumDetails.correctElements}/${item.enumDetails.totalRequired} Credited)
                 </div>
-                <ul class="space-y-1">${userInputsHtml}</ul>
+                <ul style="list-style: none; padding: 0; margin: 0;">${userInputsHtml}</ul>
               </div>
-              <div class="p-3 rounded-xl border bg-blue-50/50 border-blue-200">
-                <div class="text-[11px] font-bold uppercase tracking-wider text-blue-700 mb-1.5">Required Elements</div>
-                <ul class="space-y-1">${expectedListHtml}</ul>
+              <div class="compare-box" style="background: var(--primary-50); border-color: var(--primary-200);">
+                <div class="section-label" style="margin-bottom: 0.35rem; color: var(--primary-700);">Required Elements</div>
+                <ul style="list-style: none; padding: 0; margin: 0;">${expectedListHtml}</ul>
               </div>
             </div>
           `;
         } else if (item.type === 'tf') {
           const userStr = typeof item.userAnswer === 'boolean'
             ? (item.userAnswer ? 'True' : 'False')
-            : '<em class="text-slate-400">No selection</em>';
+            : '<em style="color: var(--text-muted);">No selection</em>';
           const correctStr = item.correctAnswer ? 'True' : 'False';
+          const userBg = item.status === 'correct' ? 'background: var(--emerald-50); border-color: var(--emerald-200);' : 'background: var(--rose-50); border-color: var(--rose-200);';
           answerComparisonHtml = `
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3 text-sm">
-              <div class="p-3 rounded-xl border ${item.status === 'correct' ? 'bg-emerald-50/50 border-emerald-200' : 'bg-rose-50/50 border-rose-200'}">
-                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Your Selection</div>
-                <div class="font-semibold text-slate-900">${userStr}</div>
+            <div class="compare-grid">
+              <div class="compare-box" style="${userBg}">
+                <div class="section-label" style="margin-bottom: 0.25rem;">Your Selection</div>
+                <div style="font-weight: 600;">${userStr}</div>
               </div>
-              <div class="p-3 rounded-xl border bg-blue-50/50 border-blue-200">
-                <div class="text-[11px] font-bold uppercase tracking-wider text-blue-700 mb-1">Correct Answer</div>
-                <div class="font-semibold text-slate-900">${correctStr}</div>
+              <div class="compare-box" style="background: var(--primary-50); border-color: var(--primary-200);">
+                <div class="section-label" style="margin-bottom: 0.25rem; color: var(--primary-700);">Correct Answer</div>
+                <div style="font-weight: 700;">${correctStr}</div>
               </div>
             </div>
             ${!item.correctAnswer ? `
-              <div class="mt-2.5 p-3 rounded-xl bg-amber-50/80 border border-amber-200 text-xs sm:text-sm text-amber-950">
-                <span class="font-bold">Corrected Statement:</span> ${escapeHtml(item.correctedStatement)}
+              <div style="margin-top: 0.65rem; padding: 0.75rem 0.9rem; border-radius: var(--radius-lg); background: var(--amber-50); border: 1px solid var(--amber-200); font-size: 0.84rem; color: var(--amber-950);">
+                <strong>Corrected Statement:</strong> ${escapeHtml(item.correctedStatement)}
               </div>
             ` : ''}
           `;
         }
 
         return `
-          <div class="py-5">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <div class="flex items-center gap-2">
-                <span class="text-xs font-bold text-slate-900 bg-slate-100 px-2.5 py-1 rounded-md">Item #${item.itemNumber}</span>
-                <span class="text-xs font-medium text-blue-700">${item.part}</span>
-                <span class="text-slate-300 hidden sm:inline">&bull;</span>
-                <span class="text-xs text-slate-500 hidden sm:inline">${item.topic}</span>
+          <div class="review-item">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.45rem;">
+              <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+                <span class="badge-pill" style="font-weight: 700; color: var(--text-main);">Item #${item.itemNumber}</span>
+                <span style="font-size: 0.78rem; font-weight: 600; color: var(--primary-700);">${escapeHtml(item.part)}</span>
+                <span class="hide-sm" style="color: var(--border-medium);">&bull;</span>
+                <span class="hide-sm" style="font-size: 0.76rem; color: var(--text-muted);">${escapeHtml(item.topic)}</span>
               </div>
               ${badge}
             </div>
-            <p class="text-sm sm:text-base font-semibold text-slate-900 leading-snug">${escapeHtml(item.question)}</p>
+            <p style="margin: 0; font-size: 0.96rem; font-weight: 700; color: var(--text-main);">${escapeHtml(item.question)}</p>
             ${answerComparisonHtml}
-            <div class="mt-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs sm:text-sm text-slate-700 leading-relaxed">
-              <span class="font-bold text-slate-900">Reviewer Basis &amp; Explanation:</span> ${escapeHtml(item.explanation)}
+            <div class="explanation-box">
+              <strong style="color: var(--text-main);">Reviewer Basis &amp; Explanation:</strong> ${escapeHtml(item.explanation)}
             </div>
           </div>
         `;
@@ -2114,14 +2868,14 @@
     });
 
     toggleMapBtn.addEventListener('click', () => {
-      itemMapPanel.classList.toggle('hidden');
+      itemMapPanel.classList.toggle('mobile-collapsed');
     });
 
     submitExamBtn.addEventListener('click', () => {
       const answered = getAnsweredCount();
       const unanswered = activeQuestions.length - answered;
       if (unanswered > 0) {
-        submitModalMsg.innerHTML = `You have answered <strong>${answered} of 75</strong> questions (<span class="text-amber-700 font-semibold">${unanswered} unanswered</span>). Once submitted, your answers will be graded and the complete answer key will be revealed.`;
+        submitModalMsg.innerHTML = `You have answered <strong>${answered} of 75</strong> questions (<span style="color: var(--amber-700); font-weight: 700;">${unanswered} unanswered</span>). Once submitted, your answers will be graded and the complete answer key will be revealed.`;
       } else {
         submitModalMsg.innerHTML = `You have completed all <strong>75 of 75</strong> questions. Once submitted, your answers will be graded and the complete answer key with explanations will be revealed.`;
       }
